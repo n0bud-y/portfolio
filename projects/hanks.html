@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hank's Heating &amp; Cooling — HVAC Website Case Study · Muhammad Ayyan</title>
+  <meta name="description" content="How I turned an HTML template into a custom WordPress theme for an HVAC company in Ruskin, Florida: 19 page templates, ACF content, one booking form that tracks six lead funnels, local SEO and spam protection." />
+  <meta name="author" content="Muhammad Ayyan" />
+  <link rel="canonical" href="https://portfolio-muhammad-ayyan.vercel.app/projects/hanks" />
+  <meta name="theme-color" content="#05061a" />
+  <meta name="color-scheme" content="dark light" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Hank's Heating &amp; Cooling — HVAC Website Case Study" />
+  <meta property="og:description" content="A custom WordPress theme for a local HVAC company: 19 templates, ACF content and six tracked lead funnels from one form." />
+  <meta property="og:url" content="https://portfolio-muhammad-ayyan.vercel.app/projects/hanks" />
+  <meta property="og:image" content="https://portfolio-muhammad-ayyan.vercel.app/assets/img/projects/hanks/hk-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+
+  <script src="../assets/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/lenis-1.1.13.min.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+<body class="cs">
+  <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome (CC BY 4.0) + simple custom icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></symbol><symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol><symbol id="i-fire-flame-simple" viewBox="0 0 384 512"><path d="M372.5 256.5l-.7-1.9C337.8 160.8 282 76.5 209.1 8.5l-3.3-3C202.1 2 197.1 0 192 0s-10.1 2-13.8 5.5l-3.3 3C102 76.5 46.2 160.8 12.2 254.6l-.7 1.9C3.9 277.3 0 299.4 0 321.6C0 426.7 86.8 512 192 512s192-85.3 192-190.4c0-22.2-3.9-44.2-11.5-65.1zm-90.8 49.5c4.1 9.3 6.2 19.4 6.2 29.5c0 53-43 96.5-96 96.5s-96-43.5-96-96.5c0-10.1 2.1-20.3 6.2-29.5l1.9-4.3c15.8-35.4 37.9-67.7 65.3-95.1l8.9-8.9c3.6-3.6 8.5-5.6 13.6-5.6s10 2 13.6 5.6l8.9 8.9c27.4 27.4 49.6 59.7 65.3 95.1l1.9 4.3z"/></symbol><symbol id="i-wind" viewBox="0 0 512 512"><path d="M288 32c0 17.7 14.3 32 32 32h32c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H352c53 0 96-43 96-96s-43-96-96-96H320c-17.7 0-32 14.3-32 32zm64 352c0 17.7 14.3 32 32 32h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H384c-17.7 0-32 14.3-32 32zM128 512h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32 14.3-32 32s14.3 32 32 32z"/></symbol><symbol id="i-screwdriver-wrench" viewBox="0 0 512 512"><path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4h54.1l109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109V104c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7H352c-8.8 0-16-7.2-16-16V102.6c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 2.1c-1.2 1.4-2.1 3.7-2.4 6.4H4.1A8 8 0 0 1 11 4.1zm2 0a8 8 0 0 1 6.9 6.4h-4.5c-.3-2.7-1.2-5-2.4-6.4zM10.6 10.5c.4-3.2 1.4-5.2 1.4-5.2s1 2 1.4 5.2h-2.8zm-6.5 3h4.5c.3 2.7 1.2 5 2.4 6.4a8 8 0 0 1-6.9-6.4zm6.5 0h2.8c-.4 3.2-1.4 5.2-1.4 5.2s-1-2-1.4-5.2zm4.8 0h4.5a8 8 0 0 1-6.9 6.4c1.2-1.4 2.1-3.7 2.4-6.4z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6l-6.1 3.3L7.1 14l-5-4.8 6.9-.9L12 2z"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 13.6-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3V3zm4 10h3v5H7v-5zm5-4h3v9h-3V9zm5-5h3v14h-3V4z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9.2a3 3 0 0 1 5.6 0H20v2h-1.2a3 3 0 0 1-5.6 0H4V6zm0 10h1.2a3 3 0 0 1 5.6 0H20v2h-9.2a3 3 0 0 1-5.6 0H4v-2z"/></symbol></svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Muhammad Ayyan, back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">ayyan<span class="accent">.dev</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Case study">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#theme" class="nav-link">The theme</a>
+        <a href="#leads" class="nav-link">Lead flow</a>
+        <a href="#trust" class="nav-link">Trust &amp; SEO</a>
+        <a href="#pages" class="nav-link">Pages</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn-ghost btn-sm back-btn"><svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"></use></svg> <span>All projects</span></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="cs-hero">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Hank's Heating &amp; Cooling</span></nav>
+          <p class="kicker" data-hero>Case study <span class="dot-sep">·</span> HVAC business website</p>
+          <h1 class="cs-title" data-hero>Hank's Heating<span class="glow"> &amp; Cooling.</span></h1>
+          <p class="cs-lead" data-hero>
+            A local HVAC company in <b>Ruskin, Florida</b>. Its business runs on phone calls and booking requests, and most of them come from
+            people whose AC just died in the Florida heat. <strong>I turned an HTML template into a custom WordPress theme, then built the booking flow,
+            the tracking and the local SEO around it.</strong>
+          </p>
+          <dl class="facts" data-hero>
+            <div><dt>Role</dt><dd>WordPress developer (solo)</dd></div>
+            <div><dt>Client</dt><dd>Hank's Heating &amp; Cooling · Ruskin, FL</dd></div>
+            <div><dt>Platform</dt><dd>Custom WordPress theme</dd></div>
+            <div><dt>Built at</dt><dd>Ink Pixel Studios</dd></div>
+          </dl>
+          <ul class="tags" data-hero>
+            <li>WordPress</li><li>Custom theme</li><li>ACF</li><li>PHP</li><li>jQuery</li><li>Bootstrap</li><li>Swiper</li><li>Isotope</li><li>AOS</li><li>Contact Form 7</li><li>Yoast SEO</li><li>GA4 · Site Kit</li><li>Schema.org</li>
+          </ul>
+          <p class="demo-note" data-hero><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Live at hanksheatingcooling.com</p>
+        </div>
+
+        <div class="devices" id="devices" aria-label="Hank's home page, heating service page and mobile view">
+          <figure class="frame dev-store">
+            <div class="frame-bar"><i></i><i></i><i></i><span>hanksheatingcooling.com</span></div>
+            <img src="../assets/img/projects/hanks/hk-home.webp" alt="Hank's Heating &amp; Cooling home page hero with BBB A+ badge and review badges" width="1440" height="900" class="zoomable" fetchpriority="high" />
+          </figure>
+          <figure class="frame dev-admin">
+            <div class="frame-bar"><i></i><i></i><i></i><span>hanksheatingcooling.com/heating</span></div>
+            <img src="../assets/img/projects/hanks/hk-heating.webp" alt="Heating service page" width="1440" height="900" class="zoomable" />
+          </figure>
+          <figure class="phone dev-phone">
+            <img src="../assets/img/projects/hanks/m-hk-home.webp" alt="Hank's home page on a phone" width="390" height="844" class="zoomable" />
+          </figure>
+          <span class="dev-glow" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="numbers" data-reveal>
+          <li><b data-count="19">19</b><span>custom page templates in the theme</span></li>
+          <li><b data-count="5">5</b><span>service pages, each with its own SEO title</span></li>
+          <li><b data-count="6">6</b><span>lead funnels tracked separately from one form</span></li>
+          <li><b data-count="3">3</b><span>spam filters in front of every booking form</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 01 OVERVIEW ========== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <p class="section-label" data-reveal><span>01</span> Overview</p>
+        <h2 class="section-title" data-reveal>From a broken AC <span class="glow">to a booked visit.</span></h2>
+        <div class="overview-grid">
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag">The challenge</span>
+            <h3>Leads, not just a brochure</h3>
+            <p>Someone searching "AC repair Ruskin FL" usually has a problem right now. The site has to look trustworthy at a glance and make calling or booking take seconds.</p>
+            <ul class="bullets">
+              <li>Five services (heating, cooling, maintenance, 24/7 emergency, ductless mini-splits) that each need to rank on their own.</li>
+              <li>The owner wanted to know <b>which service</b> the bookings come from, not just how many there are.</li>
+              <li>Offers, prices and plans change with the seasons, and the team updates them without a developer.</li>
+              <li>Public forms attract spam, and every fake lead wastes a technician's time.</li>
+            </ul>
+          </article>
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag ok">What I built</span>
+            <h3>A template, made into a real theme</h3>
+            <p>I started from a purchased HTML template and turned it into a <b>custom WordPress theme</b>: shared header and footer, one PHP template per page, and editable content in ACF fields.</p>
+            <ul class="bullets">
+              <li>19 page templates: home, services, 5 service pages, booking, offers, financing, gallery, contact and 6 thank-you pages.</li>
+              <li>One Contact Form 7 booking form reused on 6 pages, with my script sending each one to <b>its own thank-you page</b>.</li>
+              <li>GA4 through Google Site Kit and Tag Manager, so every thank-you page is a separate conversion.</li>
+              <li>Trust and local SEO: BBB and Google review badges, Yoast titles, <code>HVACBusiness</code> schema and Ruskin-focused blog posts.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 THE THEME ========== -->
+    <section class="section" id="theme">
+      <div class="container">
+        <p class="section-label" data-reveal><span>02</span> Template → theme</p>
+        <h2 class="section-title" data-reveal>Static HTML in, <span class="glow">editable WordPress out.</span></h2>
+        <p class="section-intro" data-reveal>A template gives you static pages. A business needs pages it can edit. This is how I got from one to the other.</p>
+
+        <div class="arch arch-link-map" data-reveal>
+          <div class="arch-col">
+            <span class="arch-cap">The HTML template</span>
+            <div class="arch-box glass"><b>Static .html pages</b><small>the same header and footer copied into every file</small></div>
+            <div class="arch-box glass"><b>Hard-coded content</b><small>text, images and prices typed into the markup</small></div>
+            <div class="arch-box glass"><b>Front-end plugins</b><small>Bootstrap · jQuery · Swiper · Isotope · Magnific Popup · CounterUp · Tilt · AOS</small></div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>split into shared parts</span><span>content moved into fields</span></div>
+          <div class="arch-col core">
+            <span class="arch-cap">My custom theme</span>
+            <div class="arch-box glass hub">
+              <b>customtheme</b>
+              <ul>
+                <li><code>header.php</code> / <code>footer.php</code>: one menu, one top bar, one footer</li>
+                <li><code>functions.php</code>: enqueued, versioned CSS and JS</li>
+                <li><code>page-template/*.php</code>: 19 page templates</li>
+                <li>ACF fields read into every section</li>
+                <li><code>main.js</code>: sliders, gallery filter, counters and form routing</li>
+              </ul>
+            </div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>edited in</span><span>plugins</span></div>
+          <div class="arch-col">
+            <span class="arch-cap">WordPress admin</span>
+            <div class="arch-box glass"><b>ACF field groups</b><small>the team edits headings, copy, images and offers</small></div>
+            <div class="arch-box glass"><b>Contact Form 7</b><small>one booking form, guarded by Akismet, Maspik and a honeypot</small></div>
+            <div class="arch-box glass"><b>Yoast · Site Kit · schema</b><small>SEO titles, GA4 conversions, HVACBusiness JSON-LD</small></div>
+          </div>
+        </div>
+
+        <h3 class="sub-head" data-reveal>The site tree</h3>
+        <p class="section-intro hs-intro" data-reveal>Every page on hanksheatingcooling.com and where it sits. File names are the real page templates in the theme.</p>
+        <div class="tree" data-reveal>
+          <div class="tree-root">
+            <span class="tr-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <b>hanksheatingcooling.com</b><code>home.php</code>
+          </div>
+          <div class="tree-trunk" aria-hidden="true"></div>
+          <ul class="tree-groups">
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-screwdriver-wrench"></use></svg> Services <em>our-services.php</em></div>
+              <ul class="tg-list">
+                <li class="tn tn-branch"><b>Heating</b><code>heating.php</code></li>
+                <li class="tn tn-branch"><b>Cooling</b><code>cooling.php</code></li>
+                <li class="tn tn-branch"><b>Maintenance</b><code>maintenance.php</code></li>
+                <li class="tn tn-branch"><b>Emergency Service</b><code>emergency-service.php</code></li>
+                <li class="tn tn-branch"><b>Ductless Mini Split AC</b><code>ductless-mini-split-ac.php</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg> Conversion <em>every path ends here</em></div>
+              <ul class="tg-list">
+                <li class="tn tn-cta"><b>Book Now</b><code>book-now.php</code></li>
+                <li class="tn"><b>Contact</b><code>contact.php</code></li>
+                <li class="tn tn-cta"><b>6 thank-you pages</b><code>*-thank-you.php × 6</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg> Trust &amp; offers</div>
+              <ul class="tg-list">
+                <li class="tn tn-special"><b>Special Offers</b><code>special-offers.php</code></li>
+                <li class="tn tn-special"><b>Financing Plans</b><code>financing-plans.php</code></li>
+                <li class="tn"><b>Gallery</b><code>gallery.php</code></li>
+                <li class="tn"><b>About</b><code>about.php</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Content <em>WP posts</em></div>
+              <ul class="tg-list">
+                <li class="tn"><b>5 Signs You Need Emergency AC Repair</b><code>/emergency-ac-repair-ruskin-fl</code></li>
+                <li class="tn"><b>24/7 Emergency HVAC Services</b><code>/24-7-emergency-hvac-services-in-ruskin-florida</code></li>
+                <li class="tn"><b>Ductless Mini Split AC in Ruskin</b><code>/ductless-mini-split-ac-ruskin-fl</code></li>
+                <li class="tn"><b>AC Repair vs Replacement</b><code>/ac-repair-vs-replacement-ruskin-fl</code></li>
+              </ul>
+            </li>
+          </ul>
+          <p class="tree-legend"><span class="lg lg-b"></span> service page <span class="lg lg-s"></span> offer page <span class="lg lg-c"></span> conversion page · all 19 templates live in my custom theme</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 LEAD FLOW ========== -->
+    <section class="section" id="leads">
+      <div class="container">
+        <p class="section-label" data-reveal><span>03</span> Lead flow</p>
+        <h2 class="section-title" data-reveal>One form, <span class="glow">six funnels.</span></h2>
+        <p class="section-intro" data-reveal>Six copies of the same form would be six things to keep in sync. I used one, and let the page it sits on decide where the lead goes next.</p>
+
+        <div class="money glass" data-reveal>
+          <div class="money-head">
+            <h3>Where a lead goes</h3>
+            <p>From a Google search to a conversion the owner can see, counted per service.</p>
+          </div>
+          <div class="money-track" aria-label="Google search leads to a service page, then the booking form, then a service thank-you page, which GA4 counts as a conversion">
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span><b>Google</b><small>"AC repair Ruskin"</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"></use></svg></span><b>Service page</b><small>/cooling/</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node hub"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg></span><b>Booking form</b><small>one CF7 form</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span><b>Thank-you</b><small>/cooling-thank-you/</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span><b>GA4</b><small>conversion per service</small></div>
+          </div>
+        </div>
+
+        <ol class="flow" id="flowList">
+          <li class="flow-line" aria-hidden="true"><span class="flow-fill" id="flowFill"></span></li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>1</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Visitor · search</span>
+              <h3>Lands on the right service</h3>
+              <p>Each service page has its own Yoast title and description aimed at a local search, e.g. <i>"Reliable Heating Services &amp; Furnace Repair in Ruskin, FL"</i>. The top bar keeps the phone number and email one tap away on every page.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/heating/</span></div><img src="../assets/img/projects/hanks/hk-heating.webp" alt="Heating service page with top contact bar and Get a Quote button" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>2</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> Visitor · form</span>
+              <h3>Fills in one short form</h3>
+              <p>Name, email, phone, <b>service address</b> and details: everything a technician needs to call back. It's the same Contact Form 7 form on the booking page and all five service pages, checked by <b>Akismet, Maspik and a honeypot</b> before it reaches the inbox.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/heating/ · Book Now</span></div><img src="../assets/img/projects/hanks/hk-heating-form.webp" alt="Book Now form with name, email, phone, service address and details" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>3</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Theme · main.js</span>
+              <h3>The page decides the route</h3>
+              <p>When Contact Form 7 confirms the mail went out, it fires <code>wpcf7mailsent</code>. My listener reads the current path and sends the visitor to the matching thank-you page. Spam or failed sends never redirect, so they never count.</p>
+            </div>
+            <figure class="code-card glass flow-shot" aria-label="Form routing code from the theme's main.js">
+              <div class="frame-bar"><i></i><i></i><i></i><span>customtheme/assets/js/main.js (shortened)</span></div>
+<pre class="code"><span class="c">// after Contact Form 7 confirms the mail was sent</span>
+document.<span class="f">addEventListener</span>(<span class="s">'wpcf7mailsent'</span>, <span class="k">function</span> () {
+  <span class="k">switch</span> (window.location.pathname) {
+    <span class="k">case</span> <span class="s">'/book-now/'</span>: location.href = <span class="s">'/book-now-thank-you/'</span>; <span class="k">break</span>;
+    <span class="k">case</span> <span class="s">'/heating/'</span>:  location.href = <span class="s">'/heating-thank-you/'</span>;  <span class="k">break</span>;
+    <span class="k">case</span> <span class="s">'/cooling/'</span>:  location.href = <span class="s">'/cooling-thank-you/'</span>;  <span class="k">break</span>;
+    <span class="c">// …maintenance, emergency-service, mini-split-ac</span>
+  }
+}, <span class="b">false</span>);</pre>
+            </figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>4</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Owner · analytics</span>
+              <h3>A conversion with a name</h3>
+              <p>Each thank-you page has its own URL, so GA4 (through Google Site Kit and Tag Manager) records <i>"heating lead"</i> and <i>"emergency lead"</i> as separate conversions. The owner can see which service the bookings come from and where ad money is worth spending.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/heating-thank-you/</span></div><img src="../assets/img/projects/hanks/hk-thanks.webp" alt="Heating thank-you page confirming the request" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+        </ol>
+
+        <div class="api glass" data-reveal>
+          <h3>The routing table</h3>
+          <p class="api-sub">Where each page's booking form sends the visitor once the request is sent.</p>
+          <div class="api-table" role="table" aria-label="Form page to thank-you page routing">
+            <div role="row"><code role="cell">/book-now/ → /book-now-thank-you/</code><span role="cell">general booking from the header and the floating "Book Now" button</span></div>
+            <div role="row"><code role="cell">/heating/ → /heating-thank-you/</code><span role="cell">furnaces and heat pumps</span></div>
+            <div role="row"><code role="cell">/cooling/ → /cooling-thank-you/</code><span role="cell">AC installation, repair and ductwork</span></div>
+            <div role="row"><code role="cell">/maintenance/ → /maintenance-thank-you/</code><span role="cell">tune-ups and membership plans</span></div>
+            <div role="row"><code role="cell">/emergency-service/ → /emergency-service-thank-you/</code><span role="cell">24/7 urgent repairs</span></div>
+            <div role="row"><code role="cell">/mini-split-ac/ → /mini-split-ac-thank-you/</code><span role="cell">ductless mini-split installs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 SERVICE PAGES (explorer) ========== -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="section-label" data-reveal><span>04</span> Service pages</p>
+        <h2 class="section-title" data-reveal>Five services, <span class="glow">five landing pages.</span></h2>
+        <p class="section-intro" data-reveal>Every service page follows the same layout (banner, pitch, checklist, recent work, booking form) with its own copy, SEO title and thank-you route.</p>
+
+        <div class="console glass" data-reveal>
+          <div class="console-tabs" role="tablist" aria-label="Service pages">
+            <button role="tab" class="ctab active" id="tab-heat" aria-controls="p-heat" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-fire-flame-simple"></use></svg> Heating</button>
+            <button role="tab" class="ctab" id="tab-cool" aria-controls="p-cool" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-wind"></use></svg> Cooling</button>
+            <button role="tab" class="ctab" id="tab-maint" aria-controls="p-maint" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-screwdriver-wrench"></use></svg> Maintenance</button>
+            <button role="tab" class="ctab" id="tab-emerg" aria-controls="p-emerg" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg> Emergency</button>
+            <button role="tab" class="ctab" id="tab-mini" aria-controls="p-mini" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Mini Split</button>
+            <button role="tab" class="ctab" id="tab-book" aria-controls="p-book" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> Book Now</button>
+          </div>
+          <div class="console-panels">
+            <section role="tabpanel" class="cpanel active" id="p-heat" aria-labelledby="tab-heat">
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/heating/</span></div><img src="../assets/img/projects/hanks/hk-heating.webp" alt="Heating service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Reliable Heating Installation &amp; Repair</h3>
+                <p class="seo-line"><span>SEO title</span> Reliable Heating Services &amp; Furnace Repair in Ruskin, FL</p>
+                <ul class="bullets">
+                  <li>Furnace and heat pump installation, repair and maintenance.</li>
+                  <li>Service for all major HVAC brands, residential and light commercial.</li>
+                  <li>Booking form routes to <code>/heating-thank-you/</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-cool" aria-labelledby="tab-cool" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/cooling/</span></div><img src="../assets/img/projects/hanks/hk-cooling.webp" alt="Cooling service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Air Conditioning Installation &amp; Repair</h3>
+                <p class="seo-line"><span>SEO title</span> Expert AC Repair &amp; Air Conditioning Ruskin, FL | Hank's</p>
+                <ul class="bullets">
+                  <li>AC installation and replacement, fast repairs and ductwork upgrades.</li>
+                  <li>Free estimates and energy-efficient options, the main sell in Florida.</li>
+                  <li>Booking form routes to <code>/cooling-thank-you/</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-maint" aria-labelledby="tab-maint" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/maintenance/</span></div><img src="../assets/img/projects/hanks/hk-maintenance.webp" alt="Maintenance service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>HVAC Maintenance &amp; Tune-Ups</h3>
+                <p class="seo-line"><span>SEO title</span> AC Maintenance &amp; HVAC Tune-Up in Ruskin, FL | Hank's</p>
+                <ul class="bullets">
+                  <li>Inspections, cleaning and performance checks to prevent breakdowns.</li>
+                  <li>Feeds the yearly membership plans on the home page ($120 / $240).</li>
+                  <li>Booking form routes to <code>/maintenance-thank-you/</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-emerg" aria-labelledby="tab-emerg" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/emergency-service/</span></div><img src="../assets/img/projects/hanks/hk-emergency.webp" alt="Emergency service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>24/7 Emergency HVAC Repair</h3>
+                <p class="seo-line"><span>SEO title</span> 24/7 Emergency AC Repair &amp; HVAC in Ruskin, FL | Hank's</p>
+                <ul class="bullets">
+                  <li>Copy written for urgency: fast response, on-the-spot fixes.</li>
+                  <li>Backed by 24/7 opening hours in the site's <code>HVACBusiness</code> schema.</li>
+                  <li>Booking form routes to <code>/emergency-service-thank-you/</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-mini" aria-labelledby="tab-mini" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/mini-split-ac/</span></div><img src="../assets/img/projects/hanks/hk-minisplit.webp" alt="Ductless mini split AC page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Ductless Mini Split AC</h3>
+                <p class="seo-line"><span>SEO title</span> Ductless Mini-Split AC Installation in Ruskin, FL</p>
+                <ul class="bullets">
+                  <li>Zoned comfort for rooms without ductwork: a higher-value install.</li>
+                  <li>A shorter, focused layout (template <code>ductless-mini-split-ac.php</code>).</li>
+                  <li>Booking form routes to <code>/mini-split-ac-thank-you/</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-book" aria-labelledby="tab-book" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/book-now/</span></div><img src="../assets/img/projects/hanks/hk-book.webp" alt="Book now page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Book Now</h3>
+                <p class="seo-line"><span>SEO title</span> Book Now | Get Discount on Instant Booking</p>
+                <ul class="bullets">
+                  <li>The catch-all booking page behind every "Get a Quote" and "Book Now" button.</li>
+                  <li>A floating Book Now button and a WhatsApp button follow the visitor on every page.</li>
+                  <li>Booking form routes to <code>/book-now-thank-you/</code>.</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 05 TRUST & LOCAL SEO ========== -->
+    <section class="section" id="trust">
+      <div class="container">
+        <p class="section-label" data-reveal><span>05</span> Trust &amp; local SEO</p>
+        <h2 class="section-title" data-reveal>Trusted at a glance, <span class="glow">found on Google.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Proof above the fold:</b> BBB A+ rating in the header, plus Facebook and Google review badges and the Ruud Pro Partner logo in the hero.</li>
+              <li><b>Live Google reviews</b> through a Trustindex widget, so new reviews show up without editing the site.</li>
+              <li><b>Offers that sell:</b> 10% off for teachers, military, EMS and firefighters, a $99 spring tune-up, and free service calls for seniors.</li>
+              <li><b>Membership plans</b> at $120 and $240 a year, plus a financing page for bigger installs.</li>
+              <li><b>Always reachable:</b> click-to-call top bar, a floating WhatsApp button and a floating "Book Now" button.</li>
+              <li><b>Local SEO:</b> Yoast titles and descriptions per page, Ruskin-focused blog posts and <code>HVACBusiness</code> schema covering Ruskin, Hillsborough and Manatee counties.</li>
+            </ul>
+          </div>
+          <figure class="code-card glass" data-reveal aria-label="HVACBusiness structured data from the site, shortened">
+            <div class="frame-bar"><i></i><i></i><i></i><span>JSON-LD · every page (shortened)</span></div>
+<pre class="code">{
+  <span class="s">"@type"</span>: <span class="s">"HVACBusiness"</span>,
+  <span class="s">"name"</span>: <span class="s">"Hank's Heating &amp; Cooling"</span>,
+  <span class="s">"telephone"</span>: <span class="s">"+1-813-538-6457"</span>,
+  <span class="s">"address"</span>: { <span class="s">"addressLocality"</span>: <span class="s">"Ruskin"</span>,
+               <span class="s">"addressRegion"</span>: <span class="s">"FL"</span> },
+  <span class="s">"areaServed"</span>: [<span class="s">"Ruskin"</span>, <span class="s">"Hillsborough County"</span>,
+                 <span class="s">"Manatee County"</span>],
+  <span class="s">"openingHoursSpecification"</span>: {
+    <span class="s">"dayOfWeek"</span>: [<span class="s">"Monday"</span>, <span class="c">…</span> <span class="s">"Sunday"</span>],
+    <span class="s">"opens"</span>: <span class="s">"00:00"</span>, <span class="s">"closes"</span>: <span class="s">"23:59"</span>   <span class="c">// 24/7</span>
+  }
+}</pre>
+          </figure>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/special-offers</span></div><img src="../assets/img/projects/hanks/hk-offers-grid.webp" alt="Special offers: teacher, military, EMS and firefighter discounts, spring tune-up, free service calls for seniors" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · membership plans</span></div><img src="../assets/img/projects/hanks/hk-home-plans.webp" alt="Yearly membership protection plans at $120 and $240 a year" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/financing-plans</span></div><img src="../assets/img/projects/hanks/hk-financing.webp" alt="Financing plans page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 PAGES ========== -->
+    <section class="section" id="pages">
+      <div class="container">
+        <p class="section-label" data-reveal><span>06</span> Key pages</p>
+        <h2 class="section-title" data-reveal>The whole <span class="glow">home page.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-preview" data-reveal>
+            <figure class="frame scroller" id="scroller" tabindex="0" aria-label="The full home page, scrolls on hover">
+              <div class="frame-bar"><i></i><i></i><i></i><span>hanksheatingcooling.com</span><em class="scroll-hint">Hover to scroll</em></div>
+              <div class="scroller-view"><img src="../assets/img/projects/hanks/hk-home-long.webp" alt="The full Hank's home page from hero to footer" width="864" height="6388" loading="lazy" /></div>
+            </figure>
+          </div>
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Hero</b> with a background video, review badges, a "5K+ happy clients" counter and two calls to action.</li>
+              <li><b>Services slider</b> (Swiper) linking all five service pages.</li>
+              <li><b>Projects and gallery</b> with real job photos, filtered by category (Isotope) and opened in a lightbox (Magnific Popup).</li>
+              <li><b>Why choose us</b>, FAQs and the <b>membership plans</b> with clear yearly prices.</li>
+              <li><b>Blog tips</b> that feed fresh, local content to Google.</li>
+              <li><b>Mega footer</b> with services, useful links, contact details and social links on every page.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>header · services menu</span></div><img src="../assets/img/projects/hanks/hk-menu.webp" alt="Header with the Our Services dropdown open" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · services slider</span></div><img src="../assets/img/projects/hanks/hk-home-services.webp" alt="Services slider on the home page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · why choose us</span></div><img src="../assets/img/projects/hanks/hk-home-why.webp" alt="Why homeowners trust our HVAC services section" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/gallery</span></div><img src="../assets/img/projects/hanks/hk-gallery.webp" alt="Gallery with category filter buttons" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · blog</span></div><img src="../assets/img/projects/hanks/hk-home-blog.webp" alt="Heating and cooling tips blog section" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/heating-thank-you</span></div><img src="../assets/img/projects/hanks/hk-thanks.webp" alt="Thank-you page after a booking" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+
+        <div class="phones" data-reveal>
+          <figure class="phone"><img src="../assets/img/projects/hanks/m-hk-home.webp" alt="Home page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone up"><img src="../assets/img/projects/hanks/m-hk-heating.webp" alt="Heating page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone"><img src="../assets/img/projects/hanks/m-hk-offers.webp" alt="Special offers page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <p class="phones-cap">Responsive on every page. Most emergency calls come from a phone.</p>
+        </div>
+
+        <div class="hl-grid hl-pg">
+          <article class="glass hl" data-reveal><span class="hl-num">01</span><h3>Template, made editable</h3><p>I split a static HTML template into a real WordPress theme: shared parts, 19 page templates and ACF fields, so the team changes content without touching code.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">02</span><h3>One form, six funnels</h3><p>A single Contact Form 7 form, with a small script that sends each page's leads to their own thank-you page. One form to maintain, six conversions to measure.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">03</span><h3>Measured, not guessed</h3><p>GA4 through Site Kit and Tag Manager counts each service separately, so the owner knows where the work comes from.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">04</span><h3>Local SEO built in</h3><p>Yoast titles per service, HVACBusiness schema with service areas and 24/7 hours, and local blog posts that target Ruskin searches.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">05</span><h3>Trust everywhere</h3><p>BBB, Google and Facebook badges, live Trustindex reviews, real job photos and clear offers: the things that make a stranger pick up the phone.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">06</span><h3>Spam kept out</h3><p>Akismet, Maspik and a honeypot screen every form, so the team only calls back real customers.</p></article>
+        </div>
+        <p class="privacy" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> All screenshots are from the live public site, hanksheatingcooling.com. No forms were submitted to make this page.</p>
+      </div>
+    </section>
+
+    <section class="section cs-next">
+      <div class="container cs-next-inner glass" data-reveal>
+        <div>
+          <p class="kicker">Next case study</p>
+          <h2 class="cs-next-title">A1 Window Cleaning: <span class="glow">services as content.</span></h2>
+        </div>
+        <div class="cs-next-actions">
+          <a href="a1-window-cleaning.html" class="btn btn-primary"><span>Read it</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="../index.html#contact" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> <span>Contact me</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="../index.html" class="logo" aria-label="Back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">ayyan<span class="accent">.dev</span></span>
+      </a>
+      <p class="footer-tag">Laravel · React · Next.js · WordPress</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/muhammad-ayyan1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/n0bud-y" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Muhammad Ayyan · Karachi, Pakistan</p>
+    </div>
+  </footer>
+
+  <a href="#main" class="back-top" id="backTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lb-close icon-btn" id="lbClose" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="data:," alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+</body>
+</html>

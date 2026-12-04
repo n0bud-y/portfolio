@@ -470,7 +470,7 @@
 .tn::before { content: ""; position: absolute; left: -19px; top: 50%; width: 18px; height: 2px; background: var(--line); }
 .tn:hover { border-color: var(--accent-text); translate: 3px 0; }
 .tn b { font-family: var(--heading); font-size: 0.9rem; }
-.tn code { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); word-break: break-all; }
+.tree .tn code { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); white-space: normal; overflow-wrap: anywhere; }
 .tn-branch { border-left: 3px solid var(--accent-hover); }
 .tn-special { border-left: 3px solid #f59e0b; }
 .tn-cta { border-left: 3px solid #22c55e; }
@@ -517,7 +517,7 @@
 /* ---------- Polygon PT: hub & spoke ---------- */
 .hs-intro { margin-top: -10px; }
 .hub-wrap { padding: 18px 20px; }
-.hub { width: 100%; height: auto; display: block; }
+svg.hub { width: 100%; height: auto; display: block; }
 .hub path { fill: none; stroke: var(--line); stroke-width: 1.2; transition: stroke 0.25s, stroke-width 0.25s, opacity 0.25s; }
 .hub circle { fill: var(--bg); stroke: var(--accent-hover); stroke-width: 2; }
 .hub .hc circle { stroke: #ec4899; }
@@ -539,7 +539,7 @@
   .tree-groups::before, .tg::before { display: none; }
   .tree-root { width: 100%; justify-content: center; flex-wrap: wrap; }
   .hub-wrap { overflow-x: auto; }
-  .hub { min-width: 640px; }
+  svg.hub { min-width: 640px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -547,3 +547,19 @@
   .scroller-view img { transition: none; }
   .money-pipe i, .arch-link::before { animation: none; }
 }
+
+/* ---------- Hank's: SEO title line in the service explorer ---------- */
+.seo-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 10px 0 14px; font-size: 0.88rem; color: var(--text); }
+.seo-line span { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); padding: 2px 8px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--chip-bg); }
+.cpanel-text .bullets code { font-family: var(--mono); font-size: 0.8em; color: var(--accent-text); }
+#leads .money { margin: 0 0 90px; }
+
+/* ---------- A1: page blueprint list ---------- */
+.blueprint { display: grid; gap: 10px; counter-reset: none; }
+.blueprint li { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--glass-border); border-radius: 14px; background: var(--glass); color: var(--muted); font-size: 0.92rem; transition: border-color 0.25s, translate 0.3s var(--ease); }
+.blueprint li:hover { border-color: var(--accent-text); translate: 4px 0; }
+.blueprint li span { font-family: var(--mono); font-size: 0.78rem; color: var(--accent-text); }
+.blueprint li b { color: var(--text); font-family: var(--heading); font-weight: 600; }
+#plans .api, #catalog .api { margin: 0 0 28px; }
+#catalog .api { margin-top: 60px; }
+#services .sf-grid { margin-bottom: 48px; }

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 Window Cleaning — Service Business Website Case Study · Muhammad Ayyan</title>
+  <meta name="description" content="How I turned an HTML template into a custom WordPress theme for a window cleaning company in West Haven, CT: services as a custom post type, yearly plans, GSAP motion and local SEO." />
+  <meta name="author" content="Muhammad Ayyan" />
+  <link rel="canonical" href="https://portfolio-muhammad-ayyan.vercel.app/projects/a1-window-cleaning" />
+  <meta name="theme-color" content="#05061a" />
+  <meta name="color-scheme" content="dark light" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A1 Window Cleaning — Service Business Website Case Study" />
+  <meta property="og:description" content="A custom WordPress theme for a window cleaning company: six services from one post type, yearly plans and local SEO." />
+  <meta property="og:url" content="https://portfolio-muhammad-ayyan.vercel.app/projects/a1-window-cleaning" />
+  <meta property="og:image" content="https://portfolio-muhammad-ayyan.vercel.app/assets/img/projects/a1/a1-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+
+  <script src="../assets/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/lenis-1.1.13.min.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+<body class="cs">
+  <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome (CC BY 4.0) + simple custom icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></symbol><symbol id="i-wind" viewBox="0 0 512 512"><path d="M288 32c0 17.7 14.3 32 32 32h32c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H352c53 0 96-43 96-96s-43-96-96-96H320c-17.7 0-32 14.3-32 32zm64 352c0 17.7 14.3 32 32 32h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H384c-17.7 0-32 14.3-32 32zM128 512h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32 14.3-32 32s14.3 32 32 32z"/></symbol><symbol id="i-screwdriver-wrench" viewBox="0 0 512 512"><path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4h54.1l109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109V104c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7H352c-8.8 0-16-7.2-16-16V102.6c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol><symbol id="i-spray-can-sparkles" viewBox="0 0 512 512"><path d="M96 32v96H224V32c0-17.7-14.3-32-32-32H128C110.3 0 96 14.3 96 32zm0 128c-53 0-96 43-96 96V464c0 26.5 21.5 48 48 48H272c26.5 0 48-21.5 48-48V256c0-53-43-96-96-96H96zm64 96a80 80 0 1 1 0 160 80 80 0 1 1 0-160zM384 48c0-1.4-1-3-2.2-3.6L352 32 339.6 2.2C339 1 337.4 0 336 0s-3 1-3.6 2.2L320 32 290.2 44.4C289 45 288 46.6 288 48c0 1.4 1 3 2.2 3.6L320 64l12.4 29.8C333 95 334.6 96 336 96s3-1 3.6-2.2L352 64l29.8-12.4C383 51 384 49.4 384 48zm76.4 45.8C461 95 462.6 96 464 96s3-1 3.6-2.2L480 64l29.8-12.4C511 51 512 49.4 512 48c0-1.4-1-3-2.2-3.6L480 32 467.6 2.2C467 1 465.4 0 464 0s-3 1-3.6 2.2L448 32 418.2 44.4C417 45 416 46.6 416 48c0 1.4 1 3 2.2 3.6L448 64l12.4 29.8zm7.2 100.4c-.6-1.2-2.2-2.2-3.6-2.2s-3 1-3.6 2.2L448 224l-29.8 12.4c-1.2 .6-2.2 2.2-2.2 3.6c0 1.4 1 3 2.2 3.6L448 256l12.4 29.8c.6 1.2 2.2 2.2 3.6 2.2s3-1 3.6-2.2L480 256l29.8-12.4c1.2-.6 2.2-2.2 2.2-3.6c0-1.4-1-3-2.2-3.6L480 224l-12.4-29.8zM448 144c0-1.4-1-3-2.2-3.6L416 128 403.6 98.2C403 97 401.4 96 400 96s-3 1-3.6 2.2L384 128l-29.8 12.4c-1.2 .6-2.2 2.2-2.2 3.6c0 1.4 1 3 2.2 3.6L384 160l12.4 29.8c.6 1.2 2.2 2.2 3.6 2.2s3-1 3.6-2.2L416 160l29.8-12.4c1.2-.6 2.2-2.2 2.2-3.6z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 2.1c-1.2 1.4-2.1 3.7-2.4 6.4H4.1A8 8 0 0 1 11 4.1zm2 0a8 8 0 0 1 6.9 6.4h-4.5c-.3-2.7-1.2-5-2.4-6.4zM10.6 10.5c.4-3.2 1.4-5.2 1.4-5.2s1 2 1.4 5.2h-2.8zm-6.5 3h4.5c.3 2.7 1.2 5 2.4 6.4a8 8 0 0 1-6.9-6.4zm6.5 0h2.8c-.4 3.2-1.4 5.2-1.4 5.2s-1-2-1.4-5.2zm4.8 0h4.5a8 8 0 0 1-6.9 6.4c1.2-1.4 2.1-3.7 2.4-6.4z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zm-8.2 9.1L2 12l10 5 10-5-1.8-.9L12 15.2 3.8 11.1zm0 5L2 17l10 5 10-5-1.8-.9L12 20.2 3.8 16.1z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h8.6l9.7 9.7a1.5 1.5 0 0 1 0 2.1l-6.5 6.5a1.5 1.5 0 0 1-2.1 0L3 11.6V3zm4.5 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9.2a3 3 0 0 1 5.6 0H20v2h-1.2a3 3 0 0 1-5.6 0H4V6zm0 10h1.2a3 3 0 0 1 5.6 0H20v2h-9.2a3 3 0 0 1-5.6 0H4v-2z"/></symbol></svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Muhammad Ayyan, back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">ayyan<span class="accent">.dev</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Case study">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#theme" class="nav-link">The theme</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#plans" class="nav-link">Plans</a>
+        <a href="#trust" class="nav-link">Trust &amp; SEO</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn-ghost btn-sm back-btn"><svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"></use></svg> <span>All projects</span></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="cs-hero">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">A1 Window Cleaning</span></nav>
+          <p class="kicker" data-hero>Case study <span class="dot-sep">·</span> Service business website</p>
+          <h1 class="cs-title" data-hero>A1 Window<span class="glow"> Cleaning.</span></h1>
+          <p class="cs-lead" data-hero>
+            A window cleaning and pressure washing company in <b>West Haven, Connecticut</b>. The site sells six services and three yearly plans,
+            and has to look as clean as the windows. <strong>I turned an HTML template into a custom WordPress theme, made the services a custom
+            post type, and built the plans, the motion and the local SEO around it.</strong>
+          </p>
+          <dl class="facts" data-hero>
+            <div><dt>Role</dt><dd>WordPress developer (solo)</dd></div>
+            <div><dt>Client</dt><dd>A1 Window Cleaning · West Haven, CT</dd></div>
+            <div><dt>Platform</dt><dd>Custom WordPress theme</dd></div>
+            <div><dt>Built at</dt><dd>Ink Pixel Studios</dd></div>
+          </dl>
+          <ul class="tags" data-hero>
+            <li>WordPress</li><li>Custom theme</li><li>Custom post type</li><li>ACF</li><li>PHP</li><li>GSAP</li><li>ScrollTrigger</li><li>SplitText</li><li>Swiper</li><li>Bootstrap</li><li>Contact Form 7</li><li>Yoast SEO</li><li>Schema.org</li>
+          </ul>
+          <p class="demo-note" data-hero><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Live at a1windowcleaninginc.com</p>
+        </div>
+
+        <div class="devices" id="devices" aria-label="A1 home page, window cleaning service page and mobile view">
+          <figure class="frame dev-store">
+            <div class="frame-bar"><i></i><i></i><i></i><span>a1windowcleaninginc.com</span></div>
+            <img src="../assets/img/projects/a1/a1-home.webp" alt="A1 Window Cleaning home page with video hero and counters" width="1440" height="900" class="zoomable" fetchpriority="high" />
+          </figure>
+          <figure class="frame dev-admin">
+            <div class="frame-bar"><i></i><i></i><i></i><span>/services/window-cleaning</span></div>
+            <img src="../assets/img/projects/a1/a1-svc-window.webp" alt="Window cleaning service page" width="1440" height="900" class="zoomable" />
+          </figure>
+          <figure class="phone dev-phone">
+            <img src="../assets/img/projects/a1/m-a1-home.webp" alt="A1 home page on a phone" width="390" height="844" class="zoomable" />
+          </figure>
+          <span class="dev-glow" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="numbers" data-reveal>
+          <li><b data-count="6">6</b><span>service pages from one custom post type</span></li>
+          <li><b data-count="3">3</b><span>yearly plans with a full comparison table</span></li>
+          <li><b data-count="31">31</b><span>FAQs answered across the service pages</span></li>
+          <li><b data-count="6">6</b><span>service areas in the LocalBusiness schema</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 01 OVERVIEW ========== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <p class="section-label" data-reveal><span>01</span> Overview</p>
+        <h2 class="section-title" data-reveal>Streak-free, <span class="glow">on every screen.</span></h2>
+        <div class="overview-grid">
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag">The challenge</span>
+            <h3>Six services, one small team</h3>
+            <p>Homeowners and storefronts around New Haven County look for "window cleaning near me", compare a few sites and call the one that looks most trustworthy.</p>
+            <ul class="bullets">
+              <li>Six different services, from window cleaning to pool cages and decks, each needing its own page.</li>
+              <li>Pricing is per window and seasonal, so it has to be clear before anyone picks up the phone.</li>
+              <li>A small business needs proof: insurance, real job photos and Google reviews.</li>
+              <li>The owner should be able to add or change a service without calling a developer.</li>
+            </ul>
+          </article>
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag ok">What I built</span>
+            <h3>A theme with services as content</h3>
+            <p>I took a purchased HTML template and rebuilt it as a <b>custom WordPress theme</b>. The key move: services became a <b>custom post type</b>, so each one is a post the team edits, rendered by one shared template.</p>
+            <ul class="bullets">
+              <li>6 page templates (home, about, gallery, plans, blogs, contact) plus <code>single-services.php</code> for every service.</li>
+              <li>A plans page with three per-window plans and a full comparison table.</li>
+              <li>GSAP, ScrollTrigger and SplitText for heading reveals, image reveals, counters and a scrolling marquee.</li>
+              <li>Contact Form 7 behind Akismet, Maspik and a honeypot; Trustindex Google reviews; Yoast and LocalBusiness schema.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 THE THEME ========== -->
+    <section class="section" id="theme">
+      <div class="container">
+        <p class="section-label" data-reveal><span>02</span> Template → theme</p>
+        <h2 class="section-title" data-reveal>From static pages <span class="glow">to a post type.</span></h2>
+        <p class="section-intro" data-reveal>The template had a page per service, written by hand. I turned that into content the team owns.</p>
+
+        <div class="arch arch-link-map" data-reveal>
+          <div class="arch-col">
+            <span class="arch-cap">The HTML template</span>
+            <div class="arch-box glass"><b>One file per page</b><small>header, footer and service layout copied everywhere</small></div>
+            <div class="arch-box glass"><b>Hard-coded services</b><small>adding a service meant copying a file and editing HTML</small></div>
+            <div class="arch-box glass"><b>Front-end stack</b><small>Bootstrap · jQuery · GSAP · ScrollTrigger · SplitText · Swiper · WOW · Magnific Popup · parallax</small></div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>split into shared parts</span><span>services become posts</span></div>
+          <div class="arch-col core">
+            <span class="arch-cap">My custom theme</span>
+            <div class="arch-box glass hub">
+              <b>customtheme</b>
+              <ul>
+                <li><code>header.php</code> / <code>footer.php</code>: menu, hours, address on every page</li>
+                <li><code>functions.php</code>: registers the <code>services</code> post type, enqueues assets</li>
+                <li><code>single-services.php</code>: one layout for every service</li>
+                <li><code>page-template/*.php</code>: home, about, gallery, plans, blogs, contact</li>
+                <li>ACF fields for the editable copy and images</li>
+              </ul>
+            </div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>edited in</span><span>plugins</span></div>
+          <div class="arch-col">
+            <span class="arch-cap">WordPress admin</span>
+            <div class="arch-box glass"><b>Services menu</b><small>a new service is a new post: it gets its page, banner and FAQ</small></div>
+            <div class="arch-box glass"><b>Contact Form 7</b><small>one form on home and contact, guarded by Akismet, Maspik and a honeypot</small></div>
+            <div class="arch-box glass"><b>Yoast · Site Kit · schema</b><small>page titles, analytics, LocalBusiness JSON-LD</small></div>
+          </div>
+        </div>
+
+        <h3 class="sub-head" data-reveal>The site tree</h3>
+        <p class="section-intro hs-intro" data-reveal>Every page on a1windowcleaninginc.com. Services live under <code>/services/</code> as posts of the custom post type.</p>
+        <div class="tree" data-reveal>
+          <div class="tree-root">
+            <span class="tr-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <b>a1windowcleaninginc.com</b><code>home.php</code>
+          </div>
+          <div class="tree-trunk" aria-hidden="true"></div>
+          <ul class="tree-groups">
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-spray-can-sparkles"></use></svg> Services <em>single-services.php</em></div>
+              <ul class="tg-list">
+                <li class="tn tn-branch"><b>Window Cleaning</b><code>/services/window-cleaning</code></li>
+                <li class="tn tn-branch"><b>Commercial Window Cleaning</b><code>/services/commercial-window-cleaning</code></li>
+                <li class="tn tn-branch"><b>Gutter Cleaning</b><code>/services/gutter-cleaning-services</code></li>
+                <li class="tn tn-branch"><b>Pool Cage Cleaning</b><code>/services/pool-cage-cleaning-services</code></li>
+                <li class="tn tn-branch"><b>Pool Deck &amp; Patio Washing</b><code>/services/pool-deck-patio-…</code></li>
+                <li class="tn tn-branch"><b>Deck &amp; Fence Washing</b><code>/services/deck-fence-pressure-washing</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg> Sell</div>
+              <ul class="tg-list">
+                <li class="tn tn-special"><b>Plans</b><code>plans.php</code></li>
+                <li class="tn"><b>Gallery</b><code>gallery.php</code></li>
+                <li class="tn"><b>About Us</b><code>about-us.php</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Content <em>blogs.php</em></div>
+              <ul class="tg-list">
+                <li class="tn"><b>Window Cleaning in West Haven</b><code>residential &amp; commercial post</code></li>
+                <li class="tn"><b>Storefront Window Cleaning</b><code>commercial glass post</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg> Conversion</div>
+              <ul class="tg-list">
+                <li class="tn tn-cta"><b>Contact Us</b><code>contact-us.php</code></li>
+                <li class="tn tn-cta"><b>Home contact form</b><code>same CF7 form</code></li>
+                <li class="tn tn-cta"><b>Call buttons</b><code>tel: links in hero and sidebar</code></li>
+              </ul>
+            </li>
+          </ul>
+          <p class="tree-legend"><span class="lg lg-b"></span> service post <span class="lg lg-s"></span> pricing page <span class="lg lg-c"></span> conversion point</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 SERVICES ========== -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="section-label" data-reveal><span>03</span> Services</p>
+        <h2 class="section-title" data-reveal>One template, <span class="glow">six services.</span></h2>
+        <p class="section-intro" data-reveal>Every service page is built from the same blueprint in <code>single-services.php</code>. Only the content changes.</p>
+
+        <div class="sf-grid">
+          <div class="sf-preview" data-reveal>
+            <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/window-cleaning</span></div><img src="../assets/img/projects/a1/a1-svc-window-body.webp" alt="Service page body with services sidebar, quote card and service copy" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </div>
+          <div class="sf-features" data-reveal>
+            <ol class="blueprint">
+              <li><span>01</span><p><b>Banner</b> with the service title and breadcrumb</p></li>
+              <li><span>02</span><p><b>Services sidebar</b> linking every other service</p></li>
+              <li><span>03</span><p><b>Quote card</b> with logo, promise and a "Get a Quote" button</p></li>
+              <li><span>04</span><p><b>Service copy</b> covering who it's for, what's included and the guarantee</p></li>
+              <li><span>05</span><p><b>FAQ accordion</b> with 5–6 questions per service</p></li>
+              <li><span>06</span><p><b>Footer</b> with phone, email, hours and address</p></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="console glass" data-reveal>
+          <div class="console-tabs" role="tablist" aria-label="Service pages">
+            <button role="tab" class="ctab active" id="tab-win" aria-controls="p-win" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-spray-can-sparkles"></use></svg> Windows</button>
+            <button role="tab" class="ctab" id="tab-com" aria-controls="p-com" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Commercial</button>
+            <button role="tab" class="ctab" id="tab-gut" aria-controls="p-gut" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-wind"></use></svg> Gutters</button>
+            <button role="tab" class="ctab" id="tab-cage" aria-controls="p-cage" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg> Pool cage</button>
+            <button role="tab" class="ctab" id="tab-patio" aria-controls="p-patio" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Patio</button>
+            <button role="tab" class="ctab" id="tab-deck" aria-controls="p-deck" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-screwdriver-wrench"></use></svg> Deck &amp; fence</button>
+          </div>
+          <div class="console-panels">
+            <section role="tabpanel" class="cpanel active" id="p-win" aria-labelledby="tab-win">
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/window-cleaning</span></div><img src="../assets/img/projects/a1/a1-svc-window.webp" alt="Window cleaning service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Window Cleaning</h3>
+                <p class="seo-line"><span>SEO title</span> Window Cleaning West Haven CT</p>
+                <ul class="bullets">
+                  <li>Residential and commercial, one-time to weekly schedules.</li>
+                  <li>Satisfaction guarantee and pricing written into the page.</li>
+                  <li>5 FAQs, from "how often?" to interior vs exterior.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-com" aria-labelledby="tab-com" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/commercial-window-cleaning</span></div><img src="../assets/img/projects/a1/a1-svc-commercial.webp" alt="Commercial window cleaning service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Commercial Window Cleaning</h3>
+                <p class="seo-line"><span>SEO title</span> Commercial Window Cleaning West Haven CT</p>
+                <ul class="bullets">
+                  <li>Storefronts and office buildings: the higher-value jobs.</li>
+                  <li>Backed by a storefront-focused blog post for local search.</li>
+                  <li>5 FAQs for property managers.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-gut" aria-labelledby="tab-gut" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/gutter-cleaning-services</span></div><img src="../assets/img/projects/a1/a1-svc-gutter.webp" alt="Gutter cleaning service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Gutter Cleaning</h3>
+                <p class="seo-line"><span>SEO title</span> Gutter Cleaning West Haven CT</p>
+                <ul class="bullets">
+                  <li>Benefits of professional gutter cleaning, then a clear call to action.</li>
+                  <li>Listed in the site's Service schema offer catalog.</li>
+                  <li>5 FAQs.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-cage" aria-labelledby="tab-cage" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/pool-cage-cleaning-services</span></div><img src="../assets/img/projects/a1/a1-svc-poolcage.webp" alt="Pool cage cleaning service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Pool Cage Cleaning</h3>
+                <p class="seo-line"><span>SEO title</span> Pool Cage Cleaning West Haven CT</p>
+                <ul class="bullets">
+                  <li>Patio screens, pool surrounds and lanais.</li>
+                  <li>The longest service page, with 6 FAQs.</li>
+                  <li>Same template, its own banner and copy.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-patio" aria-labelledby="tab-patio" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/pool-deck-patio-pressure-washing-services</span></div><img src="../assets/img/projects/a1/a1-svc-patio.webp" alt="Pool deck and patio pressure washing service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Pool Deck &amp; Patio Washing</h3>
+                <p class="seo-line"><span>SEO title</span> Patio Pressure Washing West Haven CT</p>
+                <ul class="bullets">
+                  <li>Pressure washing for patios and pool decks.</li>
+                  <li>Leads the services grid on the home page.</li>
+                  <li>5 FAQs.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-deck" aria-labelledby="tab-deck" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services/deck-fence-pressure-washing</span></div><img src="../assets/img/projects/a1/a1-svc-deck.webp" alt="Deck and fence pressure washing service page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Deck &amp; Fence Washing</h3>
+                <p class="seo-line"><span>SEO title</span> Deck Pressure Washing West Haven CT</p>
+                <ul class="bullets">
+                  <li>An experienced pressure washing team at an affordable price.</li>
+                  <li>Satisfaction guarantee section, same as every service.</li>
+                  <li>5 FAQs.</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 PLANS ========== -->
+    <section class="section" id="plans">
+      <div class="container">
+        <p class="section-label" data-reveal><span>04</span> Plans</p>
+        <h2 class="section-title" data-reveal>Priced per window, <span class="glow">sold by the year.</span></h2>
+        <p class="section-intro" data-reveal>Recurring plans turn one-off jobs into yearly customers. I built the plans page so the cheaper-per-window, more-visits deal is obvious.</p>
+
+        <div class="api glass" data-reveal>
+          <h3>The three plans</h3>
+          <p class="api-sub">The more visits a year, the lower the price per window. The middle plan is marked "Most Popular".</p>
+          <div class="api-table" role="table" aria-label="Window cleaning plans">
+            <div role="row"><code role="cell">Annual Clean · $14 / window</code><span role="cell">1 cleaning a year, Rain Block, priority spring scheduling, 5% off extras · save $20 on 20 windows</span></div>
+            <div role="row"><code role="cell">Spring + Fall · $13 / window</code><span role="cell">2 cleanings, Rain Block each visit, sill &amp; screen wipe, 10% off add-ons · save $40 on 20 windows</span></div>
+            <div role="row"><code role="cell">VIP Care · $12 / window</code><span role="cell">3 cleanings, first-floor Rain Guard, free screen rinse, locked pricing, 15% off everything · save $60</span></div>
+          </div>
+        </div>
+
+        <div class="gallery two" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/plans</span></div><img src="../assets/img/projects/a1/a1-plans-cards.webp" alt="Three window cleaning plan cards with the middle plan highlighted" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/plans · comparison</span></div><img src="../assets/img/projects/a1/a1-plans-compare.webp" alt="Plan comparison table with features, discounts and price per window" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 05 TRUST & LOCAL SEO ========== -->
+    <section class="section" id="trust">
+      <div class="container">
+        <p class="section-label" data-reveal><span>05</span> Trust &amp; local SEO</p>
+        <h2 class="section-title" data-reveal>Built to be <span class="glow">found and trusted.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Live Google reviews</b> through Trustindex (27 reviews, 5 stars), with a "Write a review" button.</li>
+              <li><b>Proof in numbers</b>: animated counters for happy customers, windows cleaned and years in business.</li>
+              <li><b>Real job photos</b> in the hero, the "Why choose us" collage and the gallery.</li>
+              <li><b>FAQs everywhere</b>: 5 on the home page and 5–6 on every service page, answering what people actually search.</li>
+              <li><b>Local SEO</b>: Yoast titles like "Window Cleaning Plans West Haven CT", local blog posts, and LocalBusiness schema with hours, service areas and Yelp, Houzz and Facebook profiles.</li>
+              <li><b>Spam kept out</b> of the contact form by Akismet, Maspik and a honeypot.</li>
+            </ul>
+          </div>
+          <figure class="code-card glass" data-reveal aria-label="LocalBusiness structured data from the site, shortened">
+            <div class="frame-bar"><i></i><i></i><i></i><span>JSON-LD · every page (shortened)</span></div>
+<pre class="code">{
+  <span class="s">"@type"</span>: <span class="s">"LocalBusiness"</span>,
+  <span class="s">"name"</span>: <span class="s">"A1 Window Cleaning Inc."</span>,
+  <span class="s">"address"</span>: { <span class="s">"addressLocality"</span>: <span class="s">"West Haven"</span>,
+               <span class="s">"addressRegion"</span>: <span class="s">"CT"</span> },
+  <span class="s">"areaServed"</span>: [<span class="s">"West Haven"</span>, <span class="s">"New Haven"</span>, <span class="s">"Milford"</span>,
+    <span class="s">"Orange"</span>, <span class="s">"New Haven County"</span>, <span class="s">"Connecticut"</span>],
+  <span class="s">"sameAs"</span>: [<span class="c">facebook, yelp, houzz, foursquare</span>],
+  <span class="s">"openingHoursSpecification"</span>: [<span class="c">Mon–Fri 8–5:30, Sat–Sun 10–2</span>]
+}
+<span class="c">// + a Service with an OfferCatalog:</span>
+<span class="c">// residential, commercial, gutter cleaning</span></pre>
+          </figure>
+        </div>
+
+        <div class="gallery two" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · testimonials</span></div><img src="../assets/img/projects/a1/a1-home-reviews.webp" alt="Google reviews from Trustindex on the home page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>service · FAQ</span></div><img src="../assets/img/projects/a1/a1-svc-window-faq.webp" alt="FAQ accordion on the window cleaning page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 PAGES ========== -->
+    <section class="section" id="pages">
+      <div class="container">
+        <p class="section-label" data-reveal><span>06</span> Motion &amp; pages</p>
+        <h2 class="section-title" data-reveal>Calm, clean, <span class="glow">and moving.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-preview" data-reveal>
+            <figure class="frame scroller" id="scroller" tabindex="0" aria-label="The full home page, scrolls on hover">
+              <div class="frame-bar"><i></i><i></i><i></i><span>a1windowcleaninginc.com</span><em class="scroll-hint">Hover to scroll</em></div>
+              <div class="scroller-view"><img src="../assets/img/projects/a1/a1-home-long.webp" alt="The full A1 home page from hero to footer" width="864" height="5417" loading="lazy" /></div>
+            </figure>
+          </div>
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Video hero</b> showing the owner on a real job, with counters and two calls to action.</li>
+              <li><b>SplitText headings</b> that reveal letter by letter as they scroll in (GSAP + ScrollTrigger).</li>
+              <li><b>Image reveals and parallax</b> on section photos, plus a red scrolling marquee of services.</li>
+              <li><b>Services grid</b> linking all six service posts, then "Why choose us", FAQs, reviews and blog.</li>
+              <li><b>Contact form</b> next to a window-types illustration, with phone, hours and address in the footer.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · services</span></div><img src="../assets/img/projects/a1/a1-home-services.webp" alt="Services grid on the home page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · why choose us</span></div><img src="../assets/img/projects/a1/a1-home-why.webp" alt="Why choose us section with a photo collage" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · FAQ</span></div><img src="../assets/img/projects/a1/a1-home-faq.webp" alt="Frequently asked questions on the home page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/gallery</span></div><img src="../assets/img/projects/a1/a1-gallery.webp" alt="Gallery of window cleaning work" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · blog</span></div><img src="../assets/img/projects/a1/a1-home-blog.webp" alt="Blog section on the home page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · contact</span></div><img src="../assets/img/projects/a1/a1-home-contact.webp" alt="Contact form section" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+
+        <div class="phones" data-reveal>
+          <figure class="phone"><img src="../assets/img/projects/a1/m-a1-home.webp" alt="Home page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone up"><img src="../assets/img/projects/a1/m-a1-svc.webp" alt="Service page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone"><img src="../assets/img/projects/a1/m-a1-plans.webp" alt="Plans page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <p class="phones-cap">Responsive from the video hero down to the plan cards.</p>
+        </div>
+
+        <div class="hl-grid hl-pg">
+          <article class="glass hl" data-reveal><span class="hl-num">01</span><h3>Template, made editable</h3><p>A static HTML template rebuilt as a WordPress theme with shared parts, page templates and ACF fields.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">02</span><h3>Services as a post type</h3><p>Six services, one <code>single-services.php</code>. A seventh service is a new post, not a new file.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">03</span><h3>Plans that sell</h3><p>Per-window pricing, a "Most Popular" middle plan and a comparison table that make the yearly plan the easy choice.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">04</span><h3>Local SEO built in</h3><p>Yoast titles per page, LocalBusiness and Service schema, local blog posts and 31 service FAQs.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">05</span><h3>Motion with GSAP</h3><p>SplitText headings, image reveals, counters and a marquee, all on ScrollTrigger.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">06</span><h3>Trust and safety</h3><p>Live Google reviews, real job photos, and a contact form screened by three spam filters.</p></article>
+        </div>
+        <p class="privacy" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> All screenshots are from the live public site, a1windowcleaninginc.com. No forms were submitted to make this page.</p>
+      </div>
+    </section>
+
+    <section class="section cs-next">
+      <div class="container cs-next-inner glass" data-reveal>
+        <div>
+          <p class="kicker">Next case study</p>
+          <h2 class="cs-next-title">Purple Can Apparel: <span class="glow">a WooCommerce store.</span></h2>
+        </div>
+        <div class="cs-next-actions">
+          <a href="purplecan.html" class="btn btn-primary"><span>Read it</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="../index.html#contact" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> <span>Contact me</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="../index.html" class="logo" aria-label="Back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">ayyan<span class="accent">.dev</span></span>
+      </a>
+      <p class="footer-tag">Laravel · React · Next.js · WordPress</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/muhammad-ayyan1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/n0bud-y" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Muhammad Ayyan · Karachi, Pakistan</p>
+    </div>
+  </footer>
+
+  <a href="#main" class="back-top" id="backTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lb-close icon-btn" id="lbClose" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="data:," alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+</body>
+</html>
