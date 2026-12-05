@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURCO Contracting — Corporate Website &amp; CRM Case Study · Muhammad Ayyan</title>
+  <meta name="description" content="How I designed in code and built a bilingual (English/Arabic) corporate website and custom CRM for a Saudi contractor: Laravel 12, React 19, Inertia, GSAP and two Three.js scenes, tuned from ~41 to ~59 fps." />
+  <meta name="author" content="Muhammad Ayyan" />
+  <link rel="canonical" href="https://portfolio-muhammad-ayyan.vercel.app/projects/aurco" />
+  <meta name="theme-color" content="#05061a" />
+  <meta name="color-scheme" content="dark light" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AURCO Contracting — Corporate Website &amp; CRM Case Study" />
+  <meta property="og:description" content="A bilingual, animated corporate website with its own CRM: Laravel, React, GSAP and Three.js, 174 editable fields, 980 Arabic strings." />
+  <meta property="og:url" content="https://portfolio-muhammad-ayyan.vercel.app/projects/aurco" />
+  <meta property="og:image" content="https://portfolio-muhammad-ayyan.vercel.app/assets/img/projects/aurco/au-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+
+  <script src="../assets/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/lenis-1.1.13.min.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+<body class="cs">
+  <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome (CC BY 4.0) + simple custom icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></symbol><symbol id="i-wordpress" viewBox="0 0 512 512"><path d="M61.7 169.4l101.5 278C92.2 413 43.3 340.2 43.3 256c0-30.9 6.6-60.1 18.4-86.6zm337.9 75.9c0-26.3-9.4-44.5-17.5-58.7-10.8-17.5-20.9-32.4-20.9-49.9 0-19.6 14.8-37.8 35.7-37.8.9 0 1.8.1 2.8.2-37.9-34.7-88.3-55.9-143.7-55.9-74.3 0-139.7 38.1-177.8 95.9 5 .2 9.7.3 13.7.3 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l77.5 230.4L249.8 247l-33.1-90.8c-11.5-.7-22.3-2-22.3-2-11.5-.7-10.1-18.2 1.3-17.5 0 0 35.1 2.7 56 2.7 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l76.9 228.7 21.2-70.9c9-29.4 16-50.5 16-68.7zm-139.9 29.3l-63.8 185.5c19.1 5.6 39.2 8.7 60.1 8.7 24.8 0 48.5-4.3 70.6-12.1-.6-.9-1.1-1.9-1.5-2.9l-65.4-179.2zm183-120.7c.9 6.8 1.4 14 1.4 21.9 0 21.6-4 45.8-16.2 76.2l-65 187.9C426.2 403 468.7 334.5 468.7 256c0-37-9.4-71.8-26-102.1zM504 256c0 136.8-111.3 248-248 248C119.2 504 8 392.7 8 256 8 119.2 119.2 8 256 8c136.7 0 248 111.2 248 248zm-11.4 0c0-130.5-106.2-236.6-236.6-236.6C125.5 19.4 19.4 125.5 19.4 256S125.6 492.6 256 492.6c130.5 0 236.6-106.1 236.6-236.6z"/></symbol><symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a10 10 0 0 0-8.7 15h17.4A10 10 0 0 0 12 3zm0 3a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V7a1 1 0 0 1 1-1zm5.3 3.3a1 1 0 0 1 0 1.4l-3.4 3.4a2 2 0 1 1-1.4-1.4l3.4-3.4a1 1 0 0 1 1.4 0z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2zM5 9.1l6 3v7.6l-6-3V9.1zm14 0v7.6l-6 3v-7.6l6-3z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M14.5 3a6.5 6.5 0 0 0-6.2 8.4L2 17.7V22h4.3v-2.3h2.3v-2.3h2.3l1.7-1.7A6.5 6.5 0 1 0 14.5 3zm1.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 2.1c-1.2 1.4-2.1 3.7-2.4 6.4H4.1A8 8 0 0 1 11 4.1zm2 0a8 8 0 0 1 6.9 6.4h-4.5c-.3-2.7-1.2-5-2.4-6.4zM10.6 10.5c.4-3.2 1.4-5.2 1.4-5.2s1 2 1.4 5.2h-2.8zm-6.5 3h4.5c.3 2.7 1.2 5 2.4 6.4a8 8 0 0 1-6.9-6.4zm6.5 0h2.8c-.4 3.2-1.4 5.2-1.4 5.2s-1-2-1.4-5.2zm4.8 0h4.5a8 8 0 0 1-6.9 6.4c1.2-1.4 2.1-3.7 2.4-6.4z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zm-8.2 9.1L2 12l10 5 10-5-1.8-.9L12 15.2 3.8 11.1zm0 5L2 17l10 5 10-5-1.8-.9L12 20.2 3.8 16.1z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 13.6-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.25 4.25 1.41-1.41-4.25-4.25A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm5 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 18h14l-4.5-6-3.5 4.5-2.5-3L5 18z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9.2a3 3 0 0 1 5.6 0H20v2h-1.2a3 3 0 0 1-5.6 0H4V6zm0 10h1.2a3 3 0 0 1 5.6 0H20v2h-9.2a3 3 0 0 1-5.6 0H4v-2z"/></symbol></svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Muhammad Ayyan, back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">ayyan<span class="accent">.dev</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Case study">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#crm" class="nav-link">CRM</a>
+        <a href="#performance" class="nav-link">Performance</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn-ghost btn-sm back-btn"><svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"></use></svg> <span>All projects</span></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="cs-hero">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">AURCO Contracting</span></nav>
+          <p class="kicker" data-hero>Case study <span class="dot-sep">·</span> Corporate website &amp; CRM</p>
+          <h1 class="cs-title" data-hero>AURCO<span class="glow"> Contracting.</span></h1>
+          <p class="cs-lead" data-hero>
+            A premium, bilingual (English / Arabic) website and CRM for a Saudi construction, equipment rental and facility management
+            contractor with <b>150+ projects</b> for clients like Saudi Aramco, NEOM and SWCC. Scroll-driven GSAP motion, a 3D steel-frame
+            hero and a 3D map of the Kingdom, and <strong>every word and image editable from a CRM I built. Designed in code, built end to end by me.</strong>
+          </p>
+          <dl class="facts" data-hero>
+            <div><dt>Role</dt><dd>Full-stack developer (solo)</dd></div>
+            <div><dt>Client</dt><dd>AURCO · Al Khobar, Saudi Arabia</dd></div>
+            <div><dt>Stack</dt><dd>Laravel 12 · React 19 · Inertia</dd></div>
+            <div><dt>Timeline</dt><dd>November – December 2026</dd></div>
+          </dl>
+          <ul class="tags" data-hero>
+            <li>Laravel 12</li><li>React 19</li><li>Inertia.js</li><li>GSAP</li><li>Three.js</li><li>WebGL</li><li>Lenis</li><li>Vite</li><li>SQLite</li><li>Tailwind</li><li>Bilingual EN/AR</li><li>RTL</li><li>SEO</li><li>Vercel</li>
+          </ul>
+          <p class="demo-note" data-hero><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> Code: <a href="https://github.com/n0bud-y/aurco-website" target="_blank" rel="noopener noreferrer">github.com/n0bud-y/aurco-website</a></p>
+        </div>
+
+        <div class="devices" id="devices" aria-label="AURCO home page with the 3D hero, the 3D map and mobile view">
+          <figure class="frame dev-store">
+            <div class="frame-bar"><i></i><i></i><i></i><span>aurco · home</span></div>
+            <img src="../assets/img/projects/aurco/au-home.webp" alt="AURCO home page with a 3D steel-frame hero" width="1440" height="900" class="zoomable" fetchpriority="high" />
+          </figure>
+          <figure class="frame dev-admin">
+            <div class="frame-bar"><i></i><i></i><i></i><span>aurco · regional presence</span></div>
+            <img src="../assets/img/projects/aurco/au-map-khobar.webp" alt="3D map of Saudi Arabia with Khobar selected and its projects listed" width="1440" height="900" class="zoomable" />
+          </figure>
+          <figure class="phone dev-phone">
+            <img src="../assets/img/projects/aurco/m-au-ar-home.webp" alt="AURCO home page in Arabic on a phone" width="390" height="844" class="zoomable" />
+          </figure>
+          <span class="dev-glow" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="numbers" data-reveal>
+          <li><b data-count="174">174</b><span>editable content fields in 18 groups, in 11 CRM modules</span></li>
+          <li><b data-count="980">980</b><span>Arabic strings with full right-to-left layout</span></li>
+          <li><b data-count="131">131</b><span>gallery photos organised into 7 collections</span></li>
+          <li><b>41→59</b><span>fps while scrolling on an Intel UHD 620 office laptop</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 01 OVERVIEW ========== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <p class="section-label" data-reveal><span>01</span> Overview</p>
+        <h2 class="section-title" data-reveal>A 70-page PDF, <span class="glow">turned into a website.</span></h2>
+        <div class="overview-grid">
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag">The challenge</span>
+            <h3>Premium, editable, bilingual, fast</h3>
+            <p>AURCO has delivered 150+ projects since 2009. Their old website was dated, and their real story was locked inside a 70-page PDF company profile.</p>
+            <ul class="bullets">
+              <li>Feel like a top-tier engineering firm: cinematic, animated and "not box-like".</li>
+              <li>Fully editable by non-technical staff, with no developer needed for content.</li>
+              <li>English and Arabic, including a proper right-to-left layout.</li>
+              <li>Smooth on ordinary office laptops, not just on a developer's machine.</li>
+            </ul>
+          </article>
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag ok">What I built</span>
+            <h3>A website and the CRM behind it</h3>
+            <p>A <b>Laravel 12</b> app with a <b>React 19</b> front end through Inertia, and a custom <b>CRM at /admin</b>. I did the UI design, front end, back end, CMS, content and deployment.</p>
+            <ul class="bullets">
+              <li>7 public pages and a 404, 65 routes, 25 React components, ~11,500 lines of code.</li>
+              <li>Two Three.js scenes: a steel-frame hero and an interactive 3D map of the Kingdom.</li>
+              <li>A CRM with 11 modules and 174 editable fields, plus a translation manager for every Arabic string.</li>
+              <li>Profiled on the client's hardware and tuned from ~41 to ~59 fps.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 PROCESS ========== -->
+    <section class="section" id="process">
+      <div class="container">
+        <p class="section-label" data-reveal><span>02</span> Process</p>
+        <h2 class="section-title" data-reveal>No Figma. <span class="glow">Designed in code.</span></h2>
+        <p class="section-intro" data-reveal>There was no designer and no Figma file. I kept AURCO's brand palette (signal red and deep navy) as the client asked, and designed straight in the browser, with the client reviewing live builds.</p>
+
+        <ol class="flow" id="flowList">
+          <li class="flow-line" aria-hidden="true"><span class="flow-fill" id="flowFill"></span></li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>1</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Content first</span>
+              <h3>Read the whole profile</h3>
+              <p>I turned the 70-page PDF into structured data: services, 16 featured projects, 59 track-record entries, certifications, safety statistics and fleet numbers. Every contradiction I found (duplicate values, mismatched years) went to the client as a <b>question list</b> instead of a guess.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>about · key facts</span></div><img src="../assets/img/projects/aurco/au-stats.webp" alt="Key facts and figures section built from the company profile" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>2</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> System, not pages</span>
+              <h3>Every section reads from the CRM</h3>
+              <p>Each section pulls from a CMS-managed content layer. Design changes never break content, and content changes never need a developer.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/admin/content</span></div><img src="../assets/img/projects/aurco/au-crm-content.webp" alt="CRM site content editor with content groups and fields" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>3</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg> Real feedback</span>
+              <h3>Iterate on a staging build</h3>
+              <p>The client reviewed live builds on a staging deployment. Each round became a focused change: a full-bleed hero ready for video, a gallery split into collections, richer closing animations, smoother scrolling.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>gallery · collections</span></div><img src="../assets/img/projects/aurco/au-gallery-index.webp" alt="Gallery split into 7 collections with index cards" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>4</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg> Measure</span>
+              <h3>Profile before changing anything</h3>
+              <p>When scrolling "felt stuck sometimes", I recorded real frame times on the target laptop GPU before touching a line of code. <a href="#performance" class="text-link">See how below.</a></p>
+            </div>
+            <figure class="code-card glass flow-shot" aria-label="Scroll performance before and after">
+              <div class="frame-bar"><i></i><i></i><i></i><span>scroll profile · Intel UHD 620</span></div>
+<pre class="code"><span class="c">// same page, same machine, real wheel scrolling</span>
+<span class="k">before</span>  fps <span class="b">~41</span>   janky frames <span class="b">29%</span>
+<span class="k">after</span>   fps <span class="b">~59</span>   janky frames <span class="b">1.5%</span>
+
+<span class="c">// inner pages: 58–60 fps</span></pre>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="api glass" data-reveal>
+          <h3>Problems I solved</h3>
+          <p class="api-sub">What stood in the way, and what I did about it.</p>
+          <div class="api-table" role="table" aria-label="Problems and solutions">
+            <div role="row"><code role="cell">Story buried in a PDF</code><span role="cell">Structured, editable content, with the original full-resolution photos pulled from the client's old WordPress site</span></div>
+            <div role="row"><code role="cell">Staff couldn't update the site</code><span role="cell">A custom CRM: 11 modules, 174 fields covering text, images, projects, gallery, FAQs, testimonials and translations</span></div>
+            <div role="row"><code role="cell">English and Arabic</code><span role="cell">A translation layer (846 content strings, 134 UI strings), full RTL mirroring and Arabic typography</span></div>
+            <div role="row"><code role="cell">"Premium, not box-like"</code><span role="cell">Scroll-driven GSAP choreography, two Three.js scenes, full-bleed photo bands and editorial layouts</span></div>
+            <div role="row"><code role="cell">A wall of 131 photos</code><span role="cell">7 collections with index cards, a sticky collection bar, mosaics and a slideshow per collection</span></div>
+            <div role="row"><code role="cell">Hero video not shot yet</code><span role="cell">A CRM-driven video hero (muted, looping, paused off-screen) that falls back to the 3D scene</span></div>
+            <div role="row"><code role="cell">Stutter on office laptops</code><span role="cell">Profiled frame timing and GPU traces, fixed the causes: ~41 → ~59 fps</span></div>
+            <div role="row"><code role="cell">A free demo for review</code><span role="cell">Laravel on Vercel serverless; SQLite rebuilds itself from seed data on each cold start</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 ARCHITECTURE ========== -->
+    <section class="section" id="stack">
+      <div class="container">
+        <p class="section-label" data-reveal><span>03</span> Under the hood</p>
+        <h2 class="section-title" data-reveal>One Laravel app, <span class="glow">two front ends.</span></h2>
+
+        <div class="arch" data-reveal>
+          <div class="arch-col">
+            <span class="arch-cap">Clients</span>
+            <div class="arch-box glass"><b>Public website</b><small>React 19 via Inertia · GSAP (ScrollTrigger, SplitText, Flip) · Lenis · Three.js</small></div>
+            <div class="arch-box glass"><b>CRM at /admin</b><small>Blade + Tailwind, server-rendered admin screens</small></div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>page props</span><span>forms</span></div>
+          <div class="arch-col core">
+            <span class="arch-cap">Server</span>
+            <div class="arch-box glass hub">
+              <b>Laravel 12 · PHP 8.2+</b>
+              <ul>
+                <li>65 routes, validation and auth in one framework</li>
+                <li>Content layer: 18 groups, 174 fields</li>
+                <li>Translation walker that swaps strings for Arabic</li>
+                <li>Per-page SEO, hreflang, sitemap.xml and robots.txt</li>
+                <li>Contact form with honeypot, messages stored in the CRM</li>
+              </ul>
+            </div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>queries</span><span>assets</span></div>
+          <div class="arch-col">
+            <span class="arch-cap">Data &amp; hosting</span>
+            <div class="arch-box glass"><b>SQLite</b><small>zero maintenance; the whole site rebuilds from seed data</small></div>
+            <div class="arch-box glass"><b>sharp</b><small>batch-converts original photos to optimised WebP</small></div>
+            <div class="arch-box glass"><b>Vercel</b><small>vercel-php serverless staging for client review</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 FEATURES ========== -->
+    <section class="section" id="features">
+      <div class="container">
+        <p class="section-label" data-reveal><span>04</span> Features</p>
+        <h2 class="section-title" data-reveal>Cinematic, <span class="glow">not box-like.</span></h2>
+
+        <div class="console glass" data-reveal>
+          <div class="console-tabs" role="tablist" aria-label="Website features">
+            <button role="tab" class="ctab active" id="tab-hero" aria-controls="p-hero" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg> 3D hero</button>
+            <button role="tab" class="ctab" id="tab-map" aria-controls="p-map" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> 3D map</button>
+            <button role="tab" class="ctab" id="tab-reel" aria-controls="p-reel" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Project reel</button>
+            <button role="tab" class="ctab" id="tab-filter" aria-controls="p-filter" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg> Projects</button>
+            <button role="tab" class="ctab" id="tab-gal" aria-controls="p-gal" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg> Gallery</button>
+            <button role="tab" class="ctab" id="tab-qhse" aria-controls="p-qhse" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg> QHSE</button>
+            <button role="tab" class="ctab" id="tab-ar" aria-controls="p-ar" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Arabic</button>
+          </div>
+          <div class="console-panels">
+            <section role="tabpanel" class="cpanel active" id="p-hero" aria-labelledby="tab-hero">
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home</span></div><img src="../assets/img/projects/aurco/au-home.webp" alt="3D steel-frame hero" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>3D steel-frame hero</h3>
+                <ul class="bullets">
+                  <li>A Three.js steel structure that assembles itself on load and orbits as you scroll.</li>
+                  <li>Can switch to a full-screen background video from the CRM, paused off-screen and for reduced-motion users.</li>
+                  <li>Masked, line-by-line SplitText headline and a count-up stats strip.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-map" aria-labelledby="tab-map" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>regional presence</span></div><img src="../assets/img/projects/aurco/au-map-khobar.webp" alt="3D map with Khobar selected" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Interactive 3D map</h3>
+                <ul class="bullets">
+                  <li>Saudi Arabia in Three.js, built from geographic outline data.</li>
+                  <li>City buttons highlight their pins and open a card listing the projects delivered there.</li>
+                  <li>Falls back to the profile's map image where WebGL isn't available.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-reel" aria-labelledby="tab-reel" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · our projects</span></div><img src="../assets/img/projects/aurco/au-reel.webp" alt="Pinned horizontal project reel" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Pinned project reel</h3>
+                <ul class="bullets">
+                  <li>The page pins and scrolls sideways through the featured projects.</li>
+                  <li>Ends on a "16 · View all projects" card.</li>
+                  <li>Driven by GSAP ScrollTrigger and synced with Lenis smooth scrolling.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-filter" aria-labelledby="tab-filter" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/projects · Modular &amp; TCF</span></div><img src="../assets/img/projects/aurco/au-projects-filter.webp" alt="Projects page filtered to Modular and TCF" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Animated project filter</h3>
+                <ul class="bullets">
+                  <li>16 featured projects filtered by sector, animated with GSAP Flip.</li>
+                  <li>Each card shows client, year, role and contract value.</li>
+                  <li>A filterable track record of 59 completed and ongoing contracts below.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-gal" aria-labelledby="tab-gal" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/gallery · slideshow</span></div><img src="../assets/img/projects/aurco/au-slideshow.webp" alt="Gallery slideshow with a thumbnail strip" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Gallery in collections</h3>
+                <ul class="bullets">
+                  <li>131 photos in 7 collections, with index cards and a sticky collection bar.</li>
+                  <li>Mosaic layouts with "show all", and a slideshow per collection.</li>
+                  <li>Thumbnail strip and keyboard navigation.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-qhse" aria-labelledby="tab-qhse" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/credentials</span></div><img src="../assets/img/projects/aurco/au-qhse.webp" alt="Safety statistics chart and table" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>QHSE &amp; credentials</h3>
+                <ul class="bullets">
+                  <li>A safety-statistics chart: man-hours per year, zero lost-time incidents.</li>
+                  <li>A certificates viewer for ISO 9001, 14001 and 45001.</li>
+                  <li>Sticky section navigation across HSE, quality, sustainability and recognition.</li>
+                </ul>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel" id="p-ar" aria-labelledby="tab-ar" hidden>
+              <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · العربية</span></div><img src="../assets/img/projects/aurco/au-ar-home.webp" alt="The home page in Arabic, mirrored right to left" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="cpanel-text">
+                <h3>Full Arabic, right to left</h3>
+                <ul class="bullets">
+                  <li>The whole layout and its animations mirror for Arabic.</li>
+                  <li>Arabic typography and 980 translated strings.</li>
+                  <li>The language switch keeps the visitor on the same page.</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 05 CRM ========== -->
+    <section class="section" id="crm">
+      <div class="container">
+        <p class="section-label" data-reveal><span>05</span> The CRM</p>
+        <h2 class="section-title" data-reveal>Every word, <span class="glow">editable.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-preview" data-reveal>
+            <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/admin</span></div><img src="../assets/img/projects/aurco/au-crm-dashboard.webp" alt="CRM dashboard with counts for projects, track record, gallery and more" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </div>
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Site content editor</b>: 18 content groups and 174 fields (text, lists, images, links).</li>
+              <li><b>Projects, services, gallery</b>, FAQs, testimonials, newsroom posts and the track record.</li>
+              <li><b>Contact messages inbox</b> for everything sent through the website form.</li>
+              <li><b>Translation manager</b> to review and edit every Arabic string.</li>
+              <li><b>Dashboard</b> with live counts and the latest enquiries.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="money glass" data-reveal>
+          <div class="money-head">
+            <h3>Bilingual without duplicating the CMS</h3>
+            <p>English is stored once. Arabic lives in its own table, keyed by a hash of the English text. Fix a phrase once and it updates everywhere.</p>
+          </div>
+          <div class="money-track" aria-label="English text is hashed, looked up in the translations table, swapped in at render time, with English as the fallback">
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span><b>English text</b><small>stored once in the CRM</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span><b>Hash</b><small>of the English string</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node hub"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span><b>Translations</b><small>one Arabic row per sentence</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg></span><b>Render</b><small>swaps strings, skips links &amp; numbers</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span><b>Fallback</b><small>untranslated stays English</small></div>
+          </div>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/admin/translations</span></div><img src="../assets/img/projects/aurco/au-crm-translations.webp" alt="Translation manager with English and Arabic side by side" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/admin/projects</span></div><img src="../assets/img/projects/aurco/au-crm-projects.webp" alt="Projects list in the CRM" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/admin/gallery</span></div><img src="../assets/img/projects/aurco/au-crm-gallery.webp" alt="Gallery manager in the CRM" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/admin/track-records</span></div><img src="../assets/img/projects/aurco/au-crm-track.webp" alt="Track record manager in the CRM" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/admin/content</span></div><img src="../assets/img/projects/aurco/au-crm-content.webp" alt="Site content editor" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>contact</span></div><img src="../assets/img/projects/aurco/au-contact.webp" alt="Contact page; messages land in the CRM inbox" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 PERFORMANCE ========== -->
+    <section class="section" id="performance">
+      <div class="container">
+        <p class="section-label" data-reveal><span>06</span> Performance</p>
+        <h2 class="section-title" data-reveal>Measured, <span class="glow">not guessed.</span></h2>
+        <p class="section-intro" data-reveal>After the animation-heavy redesign, the client said scrolling felt "stuck sometimes". I didn't strip out animations. I measured on the target hardware.</p>
+
+        <ul class="numbers" data-reveal>
+          <li><b>~41 → ~59</b><span>fps scrolling the home page on an Intel UHD 620 laptop</span></li>
+          <li><b>29% → 1.5%</b><span>share of stuttering frames</span></li>
+          <li><b>58–60</b><span>fps on every inner page</span></li>
+          <li><b data-count="0">0</b><span>horizontal overflow issues at phone width, in both languages</span></li>
+        </ul>
+
+        <div class="sf-grid perf-grid">
+          <div class="sf-features" data-reveal>
+            <h3 class="sub-head tight">How I found it</h3>
+            <ul class="feature-list">
+              <li><b>Scripted real wheel scrolling</b> in Chrome on the laptop's GPU and recorded every frame's duration, long-frame reports and GPU traces.</li>
+              <li><b>A/B tested one change at a time.</b> The biggest culprit was a surprise: a small pulsing ring on the WhatsApp button animating <code>box-shadow</code>, repainting on every scroll frame.</li>
+              <li><b>Rewrote it with transform and opacity</b> (GPU-only), which fixed most of the stutter.</li>
+            </ul>
+          </div>
+          <div class="sf-features" data-reveal>
+            <h3 class="sub-head tight">Other fixes</h3>
+            <ul class="feature-list">
+              <li>Removed <code>backdrop-filter</code> blurs sitting over moving photos and the 3D map.</li>
+              <li>Moved a background grid animation to the GPU.</li>
+              <li>Decoded photos one screen before they scroll into view.</li>
+              <li>Capped the WebGL render resolution.</li>
+              <li>Every animation respects "prefers reduced motion".</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="money glass" data-reveal>
+          <div class="money-head">
+            <h3>HD photos from the old WordPress site</h3>
+            <p>The PDF's images were low-resolution crops. The originals were still on the client's old site.</p>
+          </div>
+          <div class="money-track" aria-label="522 uploads listed through the WordPress media API, filtered, processed with sharp, and saved under the same file names">
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-wordpress"></use></svg></span><b>Media API</b><small>522 uploads listed</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span><b>Filter</b><small>drop stock, logos, certificates</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node hub"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><b>sharp</b><small>crop, trim stamps, WebP</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span><b>Same names</b><small>no CMS data changed</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 07 PAGES ========== -->
+    <section class="section" id="pages">
+      <div class="container">
+        <p class="section-label" data-reveal><span>07</span> Pages</p>
+        <h2 class="section-title" data-reveal>Build. Equip. <span class="glow">Operate.</span></h2>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · services</span></div><img src="../assets/img/projects/aurco/au-services.webp" alt="Expanding service panels" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · why AURCO</span></div><img src="../assets/img/projects/aurco/au-why.webp" alt="Stacking why-choose-us cards" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>about · photo band</span></div><img src="../assets/img/projects/aurco/au-band.webp" alt="Full-width photo band with giant moving type" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · clients</span></div><img src="../assets/img/projects/aurco/au-clients.webp" alt="Wall of client logos" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>gallery · mosaic</span></div><img src="../assets/img/projects/aurco/au-gallery-mosaic.webp" alt="Gallery mosaic with the sticky collection bar" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>credentials · certificates</span></div><img src="../assets/img/projects/aurco/au-certs.webp" alt="Certified management systems with certificate viewer" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+
+        <div class="phones" data-reveal>
+          <figure class="phone"><img src="../assets/img/projects/aurco/m-au-home.webp" alt="Home page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone up"><img src="../assets/img/projects/aurco/m-au-ar-home.webp" alt="Arabic home page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone"><img src="../assets/img/projects/aurco/m-au-projects.webp" alt="Projects page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <p class="phones-cap">No horizontal overflow at phone width, in English or Arabic.</p>
+        </div>
+
+        <h3 class="sub-head" data-reveal>What I learned</h3>
+        <div class="hl-grid hl-pg">
+          <article class="glass hl" data-reveal><span class="hl-num">01</span><h3>Structure beats decoration</h3><p>Turning a PDF into structured, editable content made every later design change fast and safe.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">02</span><h3>Measure on their hardware</h3><p>The worst offender was a tiny decorative animation, not the 3D scenes I would have blamed.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">03</span><h3>Bilingual is architecture</h3><p>RTL, typography and content storage all have to be planned from the start, not translated at the end.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">04</span><h3>Ask, don't guess</h3><p>A clear question list caught inconsistencies in the source material early.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">05</span><h3>SEO and accessibility</h3><p>Per-page titles, canonical and hreflang links, a generated sitemap, skip link, keyboard-friendly dialogs and visible focus states.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">06</span><h3>Free staging that works</h3><p>Laravel on Vercel serverless, with a database that rebuilds itself from seed data, so the client could review without a server.</p></article>
+        </div>
+        <p class="privacy" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Screenshots are from a local build of the project; CRM screens show its seed data. Client names and figures come from AURCO's own company profile.</p>
+      </div>
+    </section>
+
+    <section class="section cs-next">
+      <div class="container cs-next-inner glass" data-reveal>
+        <div>
+          <p class="kicker">Next case study</p>
+          <h2 class="cs-next-title">brand.cms: <span class="glow">one panel, six websites.</span></h2>
+        </div>
+        <div class="cs-next-actions">
+          <a href="brands-cms.html" class="btn btn-primary"><span>Read it</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="../index.html#contact" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> <span>Contact me</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="../index.html" class="logo" aria-label="Back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">ayyan<span class="accent">.dev</span></span>
+      </a>
+      <p class="footer-tag">Laravel · React · Next.js · WordPress</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/muhammad-ayyan1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/n0bud-y" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Muhammad Ayyan · Karachi, Pakistan</p>
+    </div>
+  </footer>
+
+  <a href="#main" class="back-top" id="backTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lb-close icon-btn" id="lbClose" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="data:," alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+</body>
+</html>

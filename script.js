@@ -5,6 +5,17 @@
 // caseStudy: path to a detailed project page (adds a "Read case study" button)
 const projects = [
   {
+    title: "AURCO Contracting",
+    type: "Corporate Website & CRM",
+    category: "webapp",
+    stack: ["Laravel 12", "React 19", "Inertia", "GSAP", "Three.js", "EN/AR"],
+    desc: "Bilingual (English/Arabic) corporate website and custom CRM for a Saudi contractor: 3D hero and map in Three.js, GSAP scroll motion, 174 editable fields, tuned from ~41 to ~59 fps.",
+    icon: "building",
+    image: "assets/img/projects/aurco/au-home.webp",
+    link: "",
+    caseStudy: "projects/aurco.html",
+  },
+  {
     title: "AmericaPort",
     type: "Multi-Vendor Marketplace",
     category: "ecommerce",

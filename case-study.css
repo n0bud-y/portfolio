@@ -563,3 +563,10 @@ svg.hub { width: 100%; height: auto; display: block; }
 #plans .api, #catalog .api { margin: 0 0 28px; }
 #catalog .api { margin-top: 60px; }
 #services .sf-grid { margin-bottom: 48px; }
+
+/* ---------- AURCO: performance section ---------- */
+#performance .numbers { margin: 10px 0 60px; }
+#performance .perf-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+#crm .money, #performance .money { margin-top: 70px; }
+#crm .gallery { margin-top: 60px; }
+@media (max-width: 860px) { #performance .perf-grid { grid-template-columns: 1fr; } }
