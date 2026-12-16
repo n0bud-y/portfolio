@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Rance Harbor — Psychology Practice Website Case Study · Muhammad Ayyan</title>
+  <meta name="description" content="How I turned an HTML template into a custom WordPress theme for a child and adolescent psychologist, with two long intake forms built in Contact Form 7: multi-row tables, a concerns checklist and document uploads." />
+  <meta name="author" content="Muhammad Ayyan" />
+  <link rel="canonical" href="https://portfolio-muhammad-ayyan.vercel.app/projects/rance-harbor" />
+  <meta name="theme-color" content="#0e1116" />
+  <meta name="color-scheme" content="dark light" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Dr. Rance Harbor — Psychology Practice Website Case Study" />
+  <meta property="og:description" content="A custom WordPress theme for a psychologist, with K-12 and College intake forms of 350–490 inputs each." />
+  <meta property="og:url" content="https://portfolio-muhammad-ayyan.vercel.app/projects/rance-harbor" />
+  <meta property="og:image" content="https://portfolio-muhammad-ayyan.vercel.app/assets/img/projects/rance-harbor/rh-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2" />
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+
+  <script src="../assets/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/lenis-1.1.13.min.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+<body class="cs">
+  <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome (CC BY 4.0) + simple custom icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 2.1c-1.2 1.4-2.1 3.7-2.4 6.4H4.1A8 8 0 0 1 11 4.1zm2 0a8 8 0 0 1 6.9 6.4h-4.5c-.3-2.7-1.2-5-2.4-6.4zM10.6 10.5c.4-3.2 1.4-5.2 1.4-5.2s1 2 1.4 5.2h-2.8zm-6.5 3h4.5c.3 2.7 1.2 5 2.4 6.4a8 8 0 0 1-6.9-6.4zm6.5 0h2.8c-.4 3.2-1.4 5.2-1.4 5.2s-1-2-1.4-5.2zm4.8 0h4.5a8 8 0 0 1-6.9 6.4c1.2-1.4 2.1-3.7 2.4-6.4z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zm-8.2 9.1L2 12l10 5 10-5-1.8-.9L12 15.2 3.8 11.1zm0 5L2 17l10 5 10-5-1.8-.9L12 20.2 3.8 16.1z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></symbol></svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Muhammad Ayyan, back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">Muhammad <span class="accent">Ayyan</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Case study">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#theme" class="nav-link">The theme</a>
+        <a href="#intake" class="nav-link">Intake forms</a>
+        <a href="#pages" class="nav-link">Pages</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn-ghost btn-sm back-btn"><svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"></use></svg> <span>All projects</span></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="cs-hero">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Dr. Rance Harbor</span></nav>
+          <p class="kicker" data-hero>Case study <span class="dot-sep">·</span> Psychology practice website</p>
+          <h1 class="cs-title" data-hero>Dr. Rance<span class="glow"> Harbor.</span></h1>
+          <p class="cs-lead" data-hero>
+            A licensed psychologist who evaluates and treats <b>children, adolescents and young adults</b>. Families need to understand his
+            therapy and assessments, trust him, and then complete a long, detailed intake before the first diagnostic interview.
+            <strong>I turned an HTML template into a custom WordPress theme and built two intake forms, K-12 and College, in Contact Form 7.</strong>
+          </p>
+          <dl class="facts" data-hero>
+            <div><dt>Role</dt><dd>WordPress developer (solo)</dd></div>
+            <div><dt>Client</dt><dd>Dr. Rance Harbor, Ph.D.</dd></div>
+            <div><dt>Platform</dt><dd>Custom WordPress theme</dd></div>
+            <div><dt>Built at</dt><dd>Ink Pixel Studios</dd></div>
+          </dl>
+          <ul class="tags" data-hero>
+            <li>WordPress</li><li>Custom theme</li><li>PHP</li><li>Contact Form 7</li><li>CF7 Repeater</li><li>jQuery</li><li>Slick</li><li>Lenis</li><li>Akismet</li><li>Honeypot</li>
+          </ul>
+          <p class="demo-note" data-hero><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Live at ranceharbor.com</p>
+        </div>
+
+        <div class="devices" id="devices" aria-label="Rance Harbor home page, K-12 intake form and mobile view">
+          <figure class="frame dev-store">
+            <div class="frame-bar"><i></i><i></i><i></i><span>ranceharbor.com</span></div>
+            <img src="../assets/img/projects/rance-harbor/rh-home.webp" alt="Dr. Rance Harbor home page with a calm beach hero" width="1440" height="900" class="zoomable" fetchpriority="high" />
+          </figure>
+          <figure class="frame dev-admin">
+            <div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · current concerns</span></div>
+            <img src="../assets/img/projects/rance-harbor/rh-k12-concerns.webp" alt="Current concerns checklist on the K-12 intake form" width="1440" height="900" class="zoomable" />
+          </figure>
+          <figure class="phone dev-phone">
+            <img src="../assets/img/projects/rance-harbor/m-rh-home.webp" alt="Rance Harbor home page on a phone" width="390" height="844" class="zoomable" />
+          </figure>
+          <span class="dev-glow" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="numbers" data-reveal>
+          <li><b data-count="2">2</b><span>intake forms: K-12 and College</span></li>
+          <li><b data-count="490">490</b><span>inputs on the K-12 form, in 27 sections</span></li>
+          <li><b data-count="11">11</b><span>multi-row tables per form, for family, medications and more</span></li>
+          <li><b data-count="7">7</b><span>custom page templates in the theme</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 01 OVERVIEW ========== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <p class="section-label" data-reveal><span>01</span> Overview</p>
+        <h2 class="section-title" data-reveal>Calm on the outside, <span class="glow">thorough underneath.</span></h2>
+        <div class="overview-grid">
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag">The challenge</span>
+            <h3>A gentle site with a serious job</h3>
+            <p>Parents looking for help for a child are often anxious. The site has to feel calm and trustworthy, then collect everything the doctor needs before the first appointment.</p>
+            <ul class="bullets">
+              <li>Two audiences: parents of school-age children, and college students themselves.</li>
+              <li>Intake covers concerns, family, development, medical history, medications, school and activities.</li>
+              <li>Families need to attach reports, transcripts and accommodation plans.</li>
+              <li>Many visitors arrive on a phone, and the form has to stay usable there.</li>
+            </ul>
+          </article>
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag ok">What I built</span>
+            <h3>A custom theme and two intake forms</h3>
+            <p>I turned an HTML template into a <b>custom WordPress theme</b> with 7 page templates, and built the <b>K-12</b> and <b>College</b> intake forms in <b>Contact Form 7</b> with its Repeater add-on.</p>
+            <ul class="bullets">
+              <li>Home, About, Services, FAQs and Contact pages, plus a page for each form.</li>
+              <li>Checklists, dropdowns and multi-row tables laid out as clear numbered sections.</li>
+              <li>Form helpers: billing copies scheduling, an "Other" box, phone formatting, document upload and a success popup.</li>
+              <li>Spam kept out by Akismet, Maspik and a honeypot.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 THE THEME ========== -->
+    <section class="section" id="theme">
+      <div class="container">
+        <p class="section-label" data-reveal><span>02</span> Template → theme</p>
+        <h2 class="section-title" data-reveal>Seven templates, <span class="glow">one calm look.</span></h2>
+
+        <div class="arch arch-link-map" data-reveal>
+          <div class="arch-col">
+            <span class="arch-cap">The HTML template</span>
+            <div class="arch-box glass"><b>Static pages</b><small>the same header and footer copied into every file</small></div>
+            <div class="arch-box glass"><b>Front-end stack</b><small>jQuery · Slick sliders · Lenis smooth scrolling · counters</small></div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>split into shared parts</span><span>forms added</span></div>
+          <div class="arch-col core">
+            <span class="arch-cap">My custom theme</span>
+            <div class="arch-box glass hub">
+              <b>customtheme</b>
+              <ul>
+                <li><code>header.php</code> / <code>footer.php</code>: top bar, menu, "Intake Form" button</li>
+                <li><code>page-template/*.php</code>: 7 page templates</li>
+                <li>Section layouts for long forms: numbered blocks and tables</li>
+                <li><code>theme.js</code>: sliders, menu and form helpers</li>
+              </ul>
+            </div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span>forms</span><span>protected by</span></div>
+          <div class="arch-col">
+            <span class="arch-cap">WordPress plugins</span>
+            <div class="arch-box glass"><b>Contact Form 7</b><small>the K-12, College and contact forms</small></div>
+            <div class="arch-box glass"><b>CF7 Repeater</b><small>row-based tables for family, medications and treatment</small></div>
+            <div class="arch-box glass"><b>Akismet · Maspik · Honeypot</b><small>three layers of spam protection</small></div>
+          </div>
+        </div>
+
+        <h3 class="sub-head" data-reveal>The site tree</h3>
+        <div class="tree" data-reveal>
+          <div class="tree-root">
+            <span class="tr-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <b>ranceharbor.com</b><code>home.php</code>
+          </div>
+          <div class="tree-trunk" aria-hidden="true"></div>
+          <ul class="tree-groups">
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg> The practice</div>
+              <ul class="tg-list">
+                <li class="tn"><b>About Us</b><code>about.php</code></li>
+                <li class="tn"><b>FAQs</b><code>faqs.php · 7 questions</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Services <em>services.php</em></div>
+              <ul class="tg-list">
+                <li class="tn tn-branch"><b>Individual Therapy</b><code>CBT within the RtI framework</code></li>
+                <li class="tn tn-branch"><b>Psychological Assessment</b><code>clinical &amp; educational</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Intake <em>before the interview</em></div>
+              <ul class="tg-list">
+                <li class="tn tn-cta"><b>K-12 Form</b><code>k12-form.php</code></li>
+                <li class="tn tn-cta"><b>College Form</b><code>college-form.php</code></li>
+              </ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> Contact</div>
+              <ul class="tg-list">
+                <li class="tn tn-cta"><b>Contact Us</b><code>contact.php · form &amp; map</code></li>
+                <li class="tn tn-cta"><b>"Intake Form" button</b><code>header, every page</code></li>
+              </ul>
+            </li>
+          </ul>
+          <p class="tree-legend"><span class="lg lg-b"></span> service <span class="lg lg-c"></span> intake or contact</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 INTAKE FORMS ========== -->
+    <section class="section" id="intake">
+      <div class="container">
+        <p class="section-label" data-reveal><span>03</span> Intake forms</p>
+        <h2 class="section-title" data-reveal>A long form <span class="glow">that doesn't feel long.</span></h2>
+        <p class="section-intro" data-reveal>The K-12 form is 27 sections and about 490 inputs. Numbered blocks, check-all-that-apply lists and short tables keep it scannable.</p>
+
+        <div class="sf-grid">
+          <div class="sf-preview" data-reveal>
+            <figure class="frame scroller" id="scroller" tabindex="0" aria-label="The full K-12 intake form, scrolls on hover">
+              <div class="frame-bar"><i></i><i></i><i></i><span>ranceharbor.com/k12-form</span><em class="scroll-hint">Hover to scroll</em></div>
+              <div class="scroller-view"><img src="../assets/img/projects/rance-harbor/rh-k12-long.webp" alt="The full K-12 intake form from top to bottom" width="576" height="4958" loading="lazy" /></div>
+            </figure>
+          </div>
+          <div class="sf-features" data-reveal>
+            <ol class="blueprint">
+              <li><span>01</span><p><b>Client and contacts</b>: client details, plus scheduling and billing contacts</p></li>
+              <li><span>02</span><p><b>Current concerns</b>: a check-all-that-apply list across mood, learning, behaviour and screen time</p></li>
+              <li><span>03</span><p><b>Family</b>: who lives with the client, who doesn't, interests and family activities</p></li>
+              <li><span>04</span><p><b>Development</b>: prenatal health, pregnancy and childhood concerns</p></li>
+              <li><span>05</span><p><b>Medical</b>: providers, screening, diagnoses, medications, treatment and hospitalizations</p></li>
+              <li><span>06</span><p><b>School</b>: school information, class schedule and extra-curriculars</p></li>
+              <li><span>07</span><p><b>Supporting documents</b>: free-text background and file attachments</p></li>
+            </ol>
+          </div>
+        </div>
+
+        <ol class="flow" id="flowList">
+          <li class="flow-line" aria-hidden="true"><span class="flow-fill" id="flowFill"></span></li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>1</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg> Contacts</span>
+              <h3>Type it once</h3>
+              <p>One tick, "the Scheduler and the Billing contact are the same", copies the scheduling contact into billing as you type and hides the billing fields. Phone numbers format themselves as <code>(XXX) XXX-XXXX</code>, in every row.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · contacts</span></div><img src="../assets/img/projects/rance-harbor/rh-k12-contacts.webp" alt="Scheduling and billing contacts with the same-contact checkbox" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>2</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Concerns</span>
+              <h3>Check all that apply</h3>
+              <p>More than 50 concerns in four columns, from anxiety and sleep to homework, peers and screen time. Ticking "Other" opens a text box, and unticking it clears the box again.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · current concerns</span></div><img src="../assets/img/projects/rance-harbor/rh-k12-concerns.webp" alt="Current concerns checklist in four columns" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>3</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Tables</span>
+              <h3>Rows instead of walls of fields</h3>
+              <p>Family members, medications, outpatient treatment and hospitalizations are short tables with clear column headers and example placeholders like "e.g., 20mg", built with the CF7 Repeater add-on.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · medical history</span></div><img src="../assets/img/projects/rance-harbor/rh-k12-meds.webp" alt="Medications and outpatient treatment tables" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+
+          <li class="flow-step" data-reveal>
+            <div class="flow-dot"><span>4</span></div>
+            <div class="flow-text">
+              <span class="flow-who"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Documents</span>
+              <h3>Attach the paperwork</h3>
+              <p>An upload area for reports, transcripts and accommodation plans: up to 10 files and 15 MB, PDF, Word or images, with duplicates skipped. After sending, a popup confirms the request was received.</p>
+            </div>
+            <figure class="frame flow-shot"><div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · supporting documents</span></div><img src="../assets/img/projects/rance-harbor/rh-k12-upload.webp" alt="Additional information box and document upload" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </li>
+        </ol>
+
+        <div class="api glass" data-reveal>
+          <h3>Two forms, two audiences</h3>
+          <p class="api-sub">Same structure and styling, different questions for school-age children and for college students.</p>
+          <div class="api-table" role="table" aria-label="K-12 and College intake forms compared">
+            <div role="row"><code role="cell">K-12 Form · 27 sections</code><span role="cell">245 checkboxes, 57 dropdowns, 185 text and date fields; developmental, prenatal and K-12 school history</span></div>
+            <div role="row"><code role="cell">College Form · 21 sections</code><span role="cell">155 checkboxes, 49 dropdowns, 148 text and date fields; college information, class schedule, high school history</span></div>
+            <div role="row"><code role="cell">Both</code><span role="cell">client and family details, medical history and medications, supporting documents, the same form helpers</span></div>
+          </div>
+        </div>
+
+        <div class="gallery two" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · family</span></div><img src="../assets/img/projects/rance-harbor/rh-k12-family.webp" alt="Family members table" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/k12-form · schedule</span></div><img src="../assets/img/projects/rance-harbor/rh-k12-school.webp" alt="School schedule and extra-curricular tables" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/college-form</span></div><img src="../assets/img/projects/rance-harbor/rh-college.webp" alt="College intake form header" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/college-form · current concerns</span></div><img src="../assets/img/projects/rance-harbor/rh-college-concerns.webp" alt="College form concerns checklist" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 PAGES ========== -->
+    <section class="section" id="pages">
+      <div class="container">
+        <p class="section-label" data-reveal><span>04</span> Pages</p>
+        <h2 class="section-title" data-reveal>Built to <span class="glow">reassure.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Calm, warm design</b>: beach imagery, serif headings and soft blues, with the phone and email always in the top bar.</li>
+              <li><b>About Dr. Harbor</b>: credentials, approach (RtI with CBT) and a personal photo, so families know who they'll meet.</li>
+              <li><b>Specialties and expertise</b>: ADHD and executive function, testing and evaluation, college students, and a full list of areas.</li>
+              <li><b>Therapy and assessment</b> explained in plain words on the home page and the Services page.</li>
+              <li><b>Testimonials slider</b>, an FAQ accordion and professional memberships for trust.</li>
+              <li><b>Contact</b> with a form, office details and a map.</li>
+            </ul>
+          </div>
+          <div class="sf-preview" data-reveal>
+            <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · about</span></div><img src="../assets/img/projects/rance-harbor/rh-home-about.webp" alt="About Dr. Harbor section" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          </div>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · specialties</span></div><img src="../assets/img/projects/rance-harbor/rh-home-specialties.webp" alt="Specialties and expertise" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · therapy &amp; assessments</span></div><img src="../assets/img/projects/rance-harbor/rh-home-therapy.webp" alt="Specialized therapy and assessments section" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · testimonials</span></div><img src="../assets/img/projects/rance-harbor/rh-home-testimonials.webp" alt="Client testimonials slider" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · FAQ</span></div><img src="../assets/img/projects/rance-harbor/rh-home-faq.webp" alt="FAQ accordion" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · memberships &amp; contact</span></div><img src="../assets/img/projects/rance-harbor/rh-home-orgs.webp" alt="Professional memberships and contact section with map" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/services</span></div><img src="../assets/img/projects/rance-harbor/rh-services.webp" alt="Services page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+
+        <div class="phones" data-reveal>
+          <figure class="phone"><img src="../assets/img/projects/rance-harbor/m-rh-home.webp" alt="Home page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone up"><img src="../assets/img/projects/rance-harbor/m-rh-k12.webp" alt="K-12 intake form on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone"><img src="../assets/img/projects/rance-harbor/m-rh-services.webp" alt="Services page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <p class="phones-cap">Responsive, including the long intake forms.</p>
+        </div>
+
+        <div class="hl-grid hl-pg">
+          <article class="glass hl" data-reveal><span class="hl-num">01</span><h3>Template, made editable</h3><p>A static HTML template rebuilt as a WordPress theme with shared parts and 7 page templates.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">02</span><h3>Two big forms</h3><p>K-12 and College intake forms in Contact Form 7, about 490 and 350 inputs, in clear numbered sections.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">03</span><h3>Tables, not walls</h3><p>Family, medications and treatment history as short multi-row tables with the CF7 Repeater add-on.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">04</span><h3>Less typing</h3><p>Billing copies scheduling, phone numbers format themselves, and "Other" boxes appear only when needed.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">05</span><h3>Documents included</h3><p>Families attach reports and transcripts with the form: up to 10 files, with type and size checks.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">06</span><h3>Calm and trustworthy</h3><p>Soft colours, serif headings, credentials, memberships and testimonials for anxious parents.</p></article>
+        </div>
+        <p class="privacy" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> All screenshots are from the live public site, ranceharbor.com. The forms are shown empty; nothing was submitted.</p>
+      </div>
+    </section>
+
+    <section class="section cs-next">
+      <div class="container cs-next-inner glass" data-reveal>
+        <div>
+          <p class="kicker">Next case study</p>
+          <h2 class="cs-next-title">Purple Can Apparel: <span class="glow">a WooCommerce store.</span></h2>
+        </div>
+        <div class="cs-next-actions">
+          <a href="purplecan.html" class="btn btn-primary"><span>Read it</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="../index.html#contact" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> <span>Contact me</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="../index.html" class="logo" aria-label="Back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">Muhammad <span class="accent">Ayyan</span></span>
+      </a>
+      <p class="footer-tag">Laravel · React · Next.js · WordPress</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/muhammad-ayyan1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/n0bud-y" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Muhammad Ayyan · Karachi, Pakistan</p>
+    </div>
+  </footer>
+
+  <a href="#main" class="back-top" id="backTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lb-close icon-btn" id="lbClose" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="data:," alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+</body>
+</html>

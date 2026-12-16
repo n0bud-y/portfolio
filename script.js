@@ -71,6 +71,17 @@ const projects = [
     caseStudy: "projects/a1-window-cleaning.html",
   },
   {
+    title: "Dr. Rance Harbor",
+    type: "Psychology Practice Website",
+    category: "business",
+    stack: ["WordPress", "Custom Theme", "Contact Form 7", "CF7 Repeater", "PHP"],
+    desc: "Custom WordPress theme for a child and adolescent psychologist, with two long intake forms (K-12 and College) in Contact Form 7: checklists, multi-row tables and document uploads.",
+    icon: "graduation-cap",
+    image: "assets/img/projects/rance-harbor/rh-home.webp",
+    link: "",
+    caseStudy: "projects/rance-harbor.html",
+  },
+  {
     title: "Polygon PT",
     type: "Multi-Branch Clinic Website",
     category: "business",
@@ -270,19 +281,20 @@ document.addEventListener("keydown", (e) => {
 // ================= THEME TOGGLE =================
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = themeToggle.querySelector("use");
-function setTheme(theme) {
+function setTheme(theme, persist) {
   if (theme !== "light") theme = "dark"; // only accept known values from storage
   document.documentElement.setAttribute("data-theme", theme);
   themeIcon.setAttribute("href", theme === "light" ? "#i-moon" : "#i-sun");
   themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#f3f1fb" : "#05061a");
-  try { localStorage.setItem("theme", theme); } catch (e) {}
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#f7f6f3" : "#0e1116");
+  if (persist) { try { localStorage.setItem("theme", theme); } catch (e) {} }
 }
 let savedTheme = "dark";
-try { savedTheme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+const systemTheme = () => (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+try { savedTheme = localStorage.getItem("theme") || systemTheme(); } catch (e) { savedTheme = systemTheme(); }
 setTheme(savedTheme);
 themeToggle.addEventListener("click", () => {
-  setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+  setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light", true);
 });
 
 // ================= TYPING EFFECT =================

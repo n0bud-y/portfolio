@@ -59,7 +59,7 @@ function initWorld(canvas, force) {
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x05061a, 24, 150);
+  scene.fog = new THREE.Fog(0x0e1116, 24, 150);
   const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 500);
 
   const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -82,12 +82,12 @@ function initWorld(canvas, force) {
     return new THREE.CanvasTexture(c);
   }
   const starTex = dotTexture("rgba(255,255,255,1)", "rgba(255,255,255,0.35)");
-  const glowTex = dotTexture("rgba(216,180,254,0.9)", "rgba(168,85,247,0.35)");
+  const glowTex = dotTexture("rgba(255,214,184,0.9)", "rgba(242,112,31,0.35)");
 
   // ---- Palettes
   const PAL = {
-    dark: { fog: 0x05061a, core: 0xf3e8ff, halo: 0xa855f7, road: 0x7c3aed, edge: 0xc084fc, tick: 0xe9d5ff, ring: 0xf5f3ff, ringGlow: 0xa855f7, deco: 0xc4b5fd, star: 0xeee9ff, grid: 0x5b21b6, mark: 0xf5f3ff, markEm: 0x3b0764, label: "#f4f2ff", labelSub: "#c084fc", additive: true },
-    light: { fog: 0xf3f1fb, core: 0x6d28d9, halo: 0xa855f7, road: 0x8b5cf6, edge: 0x7c3aed, tick: 0x6d28d9, ring: 0x5b21b6, ringGlow: 0xc084fc, deco: 0x8b5cf6, star: 0x7c6bc4, grid: 0xc4b5fd, mark: 0x2e1065, markEm: 0x000000, label: "#17142f", labelSub: "#7e22ce", additive: false },
+    dark: { fog: 0x0e1116, core: 0xffe9d6, halo: 0x8c97a8, road: 0x46505e, edge: 0xff9a52, tick: 0xffd9bd, ring: 0xfff4ec, ringGlow: 0xf2701f, deco: 0x8a94a3, star: 0xdfe3ea, grid: 0x2a313c, mark: 0xfff4ec, markEm: 0x3a1a06, label: "#eef0f3", labelSub: "#ff9a52", additive: true },
+    light: { fog: 0xf7f6f3, core: 0xb04a0c, halo: 0xf2701f, road: 0xd0621f, edge: 0xb04a0c, tick: 0x963d08, ring: 0x7a3207, ringGlow: 0xff9a52, deco: 0x9aa3af, star: 0x8a94a3, grid: 0xd9d6cf, mark: 0x16181d, markEm: 0x000000, label: "#16181d", labelSub: "#b04a0c", additive: false },
   };
 
   // ---- Track: bright core line + soft halo + translucent road + edge rails + speed ticks
@@ -153,10 +153,10 @@ function initWorld(canvas, force) {
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillStyle = pal.label;
-    g.font = "700 64px 'Space Grotesk', system-ui, sans-serif";
+    g.font = "700 64px 'Bricolage Grotesque', system-ui, sans-serif";
     g.fillText(num, 256, 46);
     g.fillStyle = pal.labelSub;
-    g.font = "600 26px 'Space Grotesk', system-ui, sans-serif";
+    g.font = "600 26px 'Bricolage Grotesque', system-ui, sans-serif";
     g.fillText(text.toUpperCase().split("").join(String.fromCharCode(8202)), 256, 104);
     const t = new THREE.CanvasTexture(c);
     t.anisotropy = 4;
@@ -388,7 +388,7 @@ function initWorld(canvas, force) {
 
   applyTheme();
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyTheme); // gate labels use Space Grotesk
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyTheme); // gate labels use Bricolage Grotesque
   resize();
   if (reduceMotion) renderOnce();
   else loop();

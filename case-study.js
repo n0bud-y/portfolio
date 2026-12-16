@@ -10,20 +10,21 @@
   // ---------- Theme (same storage key as the home page) ----------
   const themeToggle = $("#themeToggle");
   const themeIcon = themeToggle && themeToggle.querySelector("use");
-  function setTheme(theme) {
+  function setTheme(theme, persist) {
     if (theme !== "light") theme = "dark";
     document.documentElement.setAttribute("data-theme", theme);
     if (themeIcon) themeIcon.setAttribute("href", theme === "light" ? "#i-moon" : "#i-sun");
     if (themeToggle) themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f3f1fb" : "#05061a");
-    try { localStorage.setItem("theme", theme); } catch (e) {}
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f6f3" : "#0e1116");
+    if (persist) { try { localStorage.setItem("theme", theme); } catch (e) {} }
   }
-  let saved = "dark";
-  try { saved = localStorage.getItem("theme") || "dark"; } catch (e) {}
+  const system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  let saved = system;
+  try { saved = localStorage.getItem("theme") || system; } catch (e) {}
   setTheme(saved);
   themeToggle && themeToggle.addEventListener("click", () =>
-    setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
+    setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light", true));
 
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

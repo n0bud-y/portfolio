@@ -12,7 +12,7 @@ animations.js       GSAP + ScrollTrigger animations, Lenis smooth scroll
 ride.js             scroll "ride": progress, chapters, route minimap (owns the 3D track shape)
 scene3d.js          three.js 3D world: track, gates, </> mark (loaded when the page is idle)
 assets/vendor/      gsap, ScrollTrigger, lenis, three (version in file name)
-assets/fonts/       self-hosted Space Grotesk, Inter, Roboto Mono (woff2)
+assets/fonts/       self-hosted Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono (woff2)
 assets/img/         social preview image + app icons
 favicon.svg  site.webmanifest  robots.txt  sitemap.xml
 vercel.json         Vercel headers (security + caching)
