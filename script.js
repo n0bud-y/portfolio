@@ -93,6 +93,17 @@ const projects = [
     caseStudy: "projects/polygon-pt.html",
   },
   {
+    title: "US Cryotherapy",
+    type: "Multi-Location Wellness Website",
+    category: "business",
+    stack: ["WordPress", "Custom Theme", "ACF", "Mindbody", "User Roles"],
+    desc: "Five recovery centers, one brand: I designed the location and services structure and built a custom WordPress theme where each center has its own price, treatments and Mindbody booking.",
+    icon: "wind",
+    image: "assets/img/projects/uscryo/uc-home.webp",
+    link: "",
+    caseStudy: "projects/uscryo.html",
+  },
+  {
     title: "Purple Can Apparel",
     type: "WooCommerce Store",
     category: "ecommerce",

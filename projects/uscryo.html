@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Cryotherapy — Multi-Location Website Case Study · Muhammad Ayyan</title>
+  <meta name="description" content="How I designed the location and services structure for a five-center cryotherapy chain and built it as a custom WordPress theme: per-location pricing, treatments and Mindbody booking, ACF content and restricted editor roles." />
+  <meta name="author" content="Muhammad Ayyan" />
+  <link rel="canonical" href="https://portfolio-muhammad-ayyan.vercel.app/projects/uscryo" />
+  <meta name="theme-color" content="#0e1116" />
+  <meta name="color-scheme" content="dark light" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="US Cryotherapy — Multi-Location Website Case Study" />
+  <meta property="og:description" content="Five recovery centers, one brand: each location with its own price, treatments and Mindbody booking." />
+  <meta property="og:url" content="https://portfolio-muhammad-ayyan.vercel.app/projects/uscryo" />
+  <meta property="og:image" content="https://portfolio-muhammad-ayyan.vercel.app/assets/img/projects/uscryo/uc-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2" />
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+
+  <script src="../assets/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="../assets/vendor/lenis-1.1.13.min.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+<body class="cs">
+  <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome (CC BY 4.0) + simple custom icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M14.5 3a6.5 6.5 0 0 0-6.2 8.4L2 17.7V22h4.3v-2.3h2.3v-2.3h2.3l1.7-1.7A6.5 6.5 0 1 0 14.5 3zm1.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 2.1c-1.2 1.4-2.1 3.7-2.4 6.4H4.1A8 8 0 0 1 11 4.1zm2 0a8 8 0 0 1 6.9 6.4h-4.5c-.3-2.7-1.2-5-2.4-6.4zM10.6 10.5c.4-3.2 1.4-5.2 1.4-5.2s1 2 1.4 5.2h-2.8zm-6.5 3h4.5c.3 2.7 1.2 5 2.4 6.4a8 8 0 0 1-6.9-6.4zm6.5 0h2.8c-.4 3.2-1.4 5.2-1.4 5.2s-1-2-1.4-5.2zm4.8 0h4.5a8 8 0 0 1-6.9 6.4c1.2-1.4 2.1-3.7 2.4-6.4z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zm-8.2 9.1L2 12l10 5 10-5-1.8-.9L12 15.2 3.8 11.1zm0 5L2 17l10 5 10-5-1.8-.9L12 20.2 3.8 16.1z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.25 4.25 1.41-1.41-4.25-4.25A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></symbol></svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Muhammad Ayyan, back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">Muhammad <span class="accent">Ayyan</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Case study">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#tree" class="nav-link">Structure</a>
+        <a href="#locations" class="nav-link">Locations</a>
+        <a href="#treatments" class="nav-link">Treatments</a>
+        <a href="#booking" class="nav-link">Booking &amp; roles</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn-ghost btn-sm back-btn"><svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"></use></svg> <span>All projects</span></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="cs-hero">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">US Cryotherapy</span></nav>
+          <p class="kicker" data-hero>Case study <span class="dot-sep">·</span> Multi-location wellness website</p>
+          <h1 class="cs-title" data-hero>US<span class="glow"> Cryotherapy.</span></h1>
+          <p class="cs-lead" data-hero>
+            A chain of cryotherapy and recovery centers in <b>Utah, Texas and California</b>. Every center has its own first-visit price,
+            its own mix of treatments and its own booking system, under one brand. Some pages came from a Figma design;
+            <strong>I designed the structure for the locations and the services each one offers, and built it as a custom WordPress theme.</strong>
+          </p>
+          <dl class="facts" data-hero>
+            <div><dt>Role</dt><dd>Structure design + WordPress development</dd></div>
+            <div><dt>Client</dt><dd>US Cryotherapy</dd></div>
+            <div><dt>Platform</dt><dd>Custom WordPress theme</dd></div>
+            <div><dt>Context</dt><dd>Freelance, solo</dd></div>
+          </dl>
+          <ul class="tags" data-hero>
+            <li>WordPress</li><li>Custom theme</li><li>ACF</li><li>PHP</li><li>Mindbody</li><li>Attentive</li><li>PressPermit</li><li>Advanced Access Manager</li><li>Two-Factor</li><li>Yoast SEO</li><li>Schema</li><li>Cloudflare</li>
+          </ul>
+          <p class="demo-note" data-hero><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> Live at uscryotherapy.com</p>
+        </div>
+
+        <div class="devices" id="devices" aria-label="US Cryotherapy home page, a location page and mobile view">
+          <figure class="frame dev-store">
+            <div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com</span></div>
+            <img src="../assets/img/projects/uscryo/uc-home.webp" alt="US Cryotherapy home page hero" width="1440" height="900" class="zoomable" fetchpriority="high" />
+          </figure>
+          <figure class="frame dev-admin">
+            <div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/fort-hood</span></div>
+            <img src="../assets/img/projects/uscryo/uc-loc-fort-hood.webp" alt="Fort Hood location page with its first-visit price" width="1440" height="900" class="zoomable" />
+          </figure>
+          <figure class="phone dev-phone">
+            <img src="../assets/img/projects/uscryo/m-uc-loc.webp" alt="Fort Hood location page on a phone" width="390" height="844" class="zoomable" />
+          </figure>
+          <span class="dev-glow" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="numbers" data-reveal>
+          <li><b data-count="5">5</b><span>locations in 3 states, each with its own page</span></li>
+          <li><b data-count="9">9</b><span>treatment pages with FAQs</span></li>
+          <li><b data-count="22">22</b><span>page templates in the custom theme</span></li>
+          <li><b data-count="5">5</b><span>Mindbody studios wired in, one per location</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 01 OVERVIEW ========== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <p class="section-label" data-reveal><span>01</span> Overview</p>
+        <h2 class="section-title" data-reveal>One brand, <span class="glow">five recovery centers.</span></h2>
+        <div class="overview-grid">
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag">The challenge</span>
+            <h3>Same brand, different centers</h3>
+            <p>A visitor picks the nearest center and wants three answers fast: what it offers, what the first visit costs, and how to book.</p>
+            <ul class="bullets">
+              <li>Centers don't offer the same treatments; some have exclusives no other center has.</li>
+              <li>Prices and offers differ: $40 for a first visit in Salt Lake City, $65 elsewhere.</li>
+              <li>Each center books and sells through its own Mindbody account.</li>
+              <li>Local managers need to update their own center without touching the others.</li>
+            </ul>
+          </article>
+          <article class="glass ov-card" data-reveal>
+            <span class="ov-tag ok">What I built</span>
+            <h3>A structure, then a theme</h3>
+            <p>I designed the <b>structure</b>: a page per location, a page per treatment, and a fixed set of modules every location page fills with its own content. Then I built it as a <b>custom WordPress theme</b> with ACF.</p>
+            <ul class="bullets">
+              <li>A page template per location, with price, treatments, exclusives and booking in ACF fields.</li>
+              <li>9 treatment pages, each with a guide, benefits, FAQs and links to the centers.</li>
+              <li>Each location connected to its own Mindbody studio for booking and online sales.</li>
+              <li>User roles so each location's manager can edit only their own page.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 SITE TREE ========== -->
+    <section class="section" id="tree">
+      <div class="container">
+        <p class="section-label" data-reveal><span>02</span> The structure</p>
+        <h2 class="section-title" data-reveal>Locations, treatments, <span class="glow">and the business.</span></h2>
+        <p class="section-intro" data-reveal>Every page on uscryotherapy.com and where it sits. File names are the real page templates in the theme.</p>
+
+        <div class="tree" data-reveal>
+          <div class="tree-root">
+            <span class="tr-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <b>uscryotherapy.com</b><code>home.php</code>
+          </div>
+          <div class="tree-trunk" aria-hidden="true"></div>
+          <ul class="tree-groups">
+            <li class="tg tg-branches">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Locations <em>locations.php</em></div>
+              <ul class="tg-list"><li class="tn tn-branch"><b>Salt Lake City, UT</b><code>salt-lake-city.php</code></li><li class="tn tn-branch"><b>Fort Hood, TX</b><code>fort-hood.php</code></li><li class="tn tn-branch"><b>Roseville, CA</b><code>roseville.php</code></li><li class="tn tn-branch"><b>Davis, CA</b><code>davis.php</code></li><li class="tn tn-branch"><b>Danville, CA</b><code>danville.php</code></li></ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg> Treatments <em>9 pages</em></div>
+              <ul class="tg-list"><li class="tn"><b>Whole Body Cryotherapy</b><code>whole-body-cryotherapy.php</code></li><li class="tn"><b>Localized Cryotherapy</b><code>localized-cryotherapy.php</code></li><li class="tn"><b>Red Light Therapy</b><code>red-light-therapy.php</code></li><li class="tn"><b>PEMF Therapy</b><code>pulse-electro-magnetic-field.php</code></li><li class="tn"><b>NormaTec Compression</b><code>normatec-compression.php</code></li><li class="tn"><b>Theragun Massage</b><code>theragun-massage.php</code></li><li class="tn"><b>Infrared Sauna</b><code>infrared-sauna.php</code></li><li class="tn"><b>Hydro Massage Bed</b><code>hydro-massage-bed.php</code></li><li class="tn"><b>Contour Services</b><code>contour-services.php</code></li></ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Business</div>
+              <ul class="tg-list"><li class="tn tn-cta"><b>Franchise Opportunities</b><code>franchise-opportunities.php</code></li><li class="tn tn-cta"><b>Purchase Equipment</b><code>purchase-equipment.php</code></li><li class="tn"><b>Why US Cryo</b><code>why-us-cryo.php</code></li><li class="tn"><b>About Us</b><code>about-us.php</code></li><li class="tn"><b>Press</b><code>press.php</code></li></ul>
+            </li>
+            <li class="tg">
+              <div class="tg-head"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Content</div>
+              <ul class="tg-list"><li class="tn"><b>Blog</b><code>blogs.php · 14 posts</code></li></ul>
+            </li>
+          </ul>
+          <p class="tree-legend"><span class="lg lg-b"></span> location page <span class="lg lg-c"></span> lead page (franchise, equipment) · 22 page templates in the custom theme</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 LOCATION EXPLORER ========== -->
+    <section class="section" id="locations">
+      <div class="container">
+        <p class="section-label" data-reveal><span>03</span> Location explorer</p>
+        <h2 class="section-title" data-reveal>Same blueprint, <span class="glow">five centers.</span></h2>
+        <p class="section-intro" data-reveal>Every location page uses the same eight modules. What changes is the content: price, treatments, exclusives, contouring brand and integrations.</p>
+
+        <div class="console glass explorer" data-reveal>
+          <div class="console-tabs" role="tablist" aria-label="Locations">
+            <button role="tab" class="ctab active" id="tab-salt-lake-city" aria-controls="p-salt-lake-city" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Salt Lake City</button>
+            <button role="tab" class="ctab" id="tab-fort-hood" aria-controls="p-fort-hood" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Fort Hood</button>
+            <button role="tab" class="ctab" id="tab-roseville" aria-controls="p-roseville" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Roseville</button>
+            <button role="tab" class="ctab" id="tab-davis" aria-controls="p-davis" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Davis</button>
+            <button role="tab" class="ctab" id="tab-danville" aria-controls="p-danville" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Danville</button>
+          </div>
+          <div class="console-panels">
+            <section role="tabpanel" class="cpanel bx active" id="p-salt-lake-city" aria-labelledby="tab-salt-lake-city">
+              <div class="bx-blueprint" aria-label="Salt Lake City page blueprint">
+                <span class="bx-cap">Page blueprint · 8 modules</span>
+                <ol><li class="bp bp-hero"><span>01</span>Banner · $40 first visit</li><li class="bp bp-cond"><span>02</span>Treatments · 6 cards</li><li class="bp bp-comm"><span>03</span>Exclusives · 1</li><li class="bp bp-ins"><span>04</span>Contour services</li><li class="bp bp-cta"><span>05</span>Buy online · Mindbody</li><li class="bp bp-form"><span>06</span>Book · Mindbody widget</li><li class="bp bp-gallery"><span>07</span>Reviews</li><li class="bp bp-opts"><span>08</span>Newsletter</li></ol>
+              </div>
+              <figure class="frame bx-shot"><div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/salt-lake-city · exclusives</span></div><img src="../assets/img/projects/uscryo/uc-loc-salt-lake-city-exclusive.webp" alt="Location exclusive services at Salt Lake City" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="bx-facts">
+                <h3>Salt Lake City, UT</h3>
+                <p class="bx-h1">$40 · First Time Customer</p>
+                <ul class="bx-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> 675 E 2100 S, Salt Lake City, UT 84106</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> <code>page-template/salt-lake-city.php</code></li>
+                </ul>
+                <div class="bx-tags">
+                  <span class="chip">Own Mindbody studio</span><span class="chip">Lowest first-visit price</span>
+                </div>
+                <p class="bx-links-cap">Location exclusives</p>
+                <div class="bx-conds"><span>Theralight Red Light Therapy</span></div>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel bx" id="p-fort-hood" aria-labelledby="tab-fort-hood" hidden>
+              <div class="bx-blueprint" aria-label="Fort Hood page blueprint">
+                <span class="bx-cap">Page blueprint · 8 modules</span>
+                <ol><li class="bp bp-hero"><span>01</span>Banner · $65 first visit</li><li class="bp bp-cond"><span>02</span>Treatments · 6 cards</li><li class="bp bp-comm"><span>03</span>Exclusives · 4</li><li class="bp bp-ins"><span>04</span>Contour services</li><li class="bp bp-cta"><span>05</span>Buy online · Mindbody</li><li class="bp bp-form"><span>06</span>Book · Mindbody widget</li><li class="bp bp-gallery"><span>07</span>Reviews</li><li class="bp bp-opts"><span>08</span>Newsletter + SMS</li></ol>
+              </div>
+              <figure class="frame bx-shot"><div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/fort-hood · exclusives</span></div><img src="../assets/img/projects/uscryo/uc-loc-fort-hood-exclusive.webp" alt="Location exclusive services at Fort Hood" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="bx-facts">
+                <h3>Fort Hood, TX</h3>
+                <p class="bx-h1">$65 · First Time Special</p>
+                <ul class="bx-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> 4250 Clear Creek Rd, Fort Hood, TX 76544</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> <code>page-template/fort-hood.php</code></li>
+                </ul>
+                <div class="bx-tags">
+                  <span class="chip">Own Mindbody studio</span><span class="chip">Attentive SMS sign-up</span><span class="chip">On a military base</span><span class="chip">T-Shape 2 video</span>
+                </div>
+                <p class="bx-links-cap">Location exclusives</p>
+                <div class="bx-conds"><span>Massage Therapy</span><span>Assisted Stretching</span><span>KT Taping</span><span>T-Shape 2</span></div>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel bx" id="p-roseville" aria-labelledby="tab-roseville" hidden>
+              <div class="bx-blueprint" aria-label="Roseville page blueprint">
+                <span class="bx-cap">Page blueprint · 8 modules</span>
+                <ol><li class="bp bp-hero"><span>01</span>Banner · $65 first visit</li><li class="bp bp-cond"><span>02</span>Treatments · 8 cards</li><li class="bp bp-comm"><span>03</span>Exclusives · 4</li><li class="bp bp-ins"><span>04</span>Contour services</li><li class="bp bp-cta"><span>05</span>Buy online · Mindbody</li><li class="bp bp-form"><span>06</span>Book · Mindbody widget</li><li class="bp bp-gallery"><span>07</span>Reviews</li><li class="bp bp-opts"><span>08</span>Newsletter + SMS</li></ol>
+              </div>
+              <figure class="frame bx-shot"><div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/roseville · exclusives</span></div><img src="../assets/img/projects/uscryo/uc-loc-roseville-exclusive.webp" alt="Location exclusive services at Roseville" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="bx-facts">
+                <h3>Roseville, CA</h3>
+                <p class="bx-h1">$65 · First Time Special</p>
+                <ul class="bx-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> 8200 Sierra College Blvd, Roseville, CA 95661</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> <code>page-template/roseville.php</code></li>
+                </ul>
+                <div class="bx-tags">
+                  <span class="chip">Own Mindbody studio</span><span class="chip">Attentive SMS sign-up</span><span class="chip">Most treatments</span>
+                </div>
+                <p class="bx-links-cap">Location exclusives</p>
+                <div class="bx-conds"><span>Wellness Pod</span><span>Massage Therapy</span><span>Pulse PEMF</span><span>LightStim</span></div>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel bx" id="p-davis" aria-labelledby="tab-davis" hidden>
+              <div class="bx-blueprint" aria-label="Davis page blueprint">
+                <span class="bx-cap">Page blueprint · 8 modules</span>
+                <ol><li class="bp bp-hero"><span>01</span>Banner · $65 first visit</li><li class="bp bp-cond"><span>02</span>Treatments · 7 cards</li><li class="bp bp-comm"><span>03</span>Exclusives · 3</li><li class="bp bp-ins"><span>04</span>Contour services</li><li class="bp bp-cta"><span>05</span>Buy online · Mindbody</li><li class="bp bp-form"><span>06</span>Book · Mindbody widget</li><li class="bp bp-gallery"><span>07</span>Reviews</li><li class="bp bp-opts"><span>08</span>Newsletter + SMS</li></ol>
+              </div>
+              <figure class="frame bx-shot"><div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/davis · exclusives</span></div><img src="../assets/img/projects/uscryo/uc-loc-davis-exclusive.webp" alt="Location exclusive services at Davis" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="bx-facts">
+                <h3>Davis, CA</h3>
+                <p class="bx-h1">$65 · First Time Special</p>
+                <ul class="bx-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> 2191 Cowell Blvd STE C, Davis, CA 95618</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> <code>page-template/davis.php</code></li>
+                </ul>
+                <div class="bx-tags">
+                  <span class="chip">Own Mindbody studio</span><span class="chip">Attentive SMS sign-up</span>
+                </div>
+                <p class="bx-links-cap">Location exclusives</p>
+                <div class="bx-conds"><span>Pulse PEMF</span><span>Massage Therapy</span><span>LightStim</span></div>
+              </div>
+            </section>
+            <section role="tabpanel" class="cpanel bx" id="p-danville" aria-labelledby="tab-danville" hidden>
+              <div class="bx-blueprint" aria-label="Danville page blueprint">
+                <span class="bx-cap">Page blueprint · 8 modules</span>
+                <ol><li class="bp bp-hero"><span>01</span>Banner · $65 first visit</li><li class="bp bp-cond"><span>02</span>Treatments · 7 cards</li><li class="bp bp-comm"><span>03</span>Exclusives · 3</li><li class="bp bp-ins"><span>04</span>Cryoskin services</li><li class="bp bp-cta"><span>05</span>Buy online · Mindbody</li><li class="bp bp-form"><span>06</span>Book · Mindbody widget</li><li class="bp bp-gallery"><span>07</span>Reviews</li><li class="bp bp-opts"><span>08</span>Newsletter + SMS</li></ol>
+              </div>
+              <figure class="frame bx-shot"><div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/danville · exclusives</span></div><img src="../assets/img/projects/uscryo/uc-loc-danville-exclusive.webp" alt="Location exclusive services at Danville" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+              <div class="bx-facts">
+                <h3>Danville, CA</h3>
+                <p class="bx-h1">$65 · First Time Customer</p>
+                <ul class="bx-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> 3151 Crow Canyon Pl STE D, San Ramon, CA</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> <code>page-template/danville.php</code></li>
+                </ul>
+                <div class="bx-tags">
+                  <span class="chip">Own Mindbody studio</span><span class="chip">Attentive SMS sign-up</span><span class="chip">Cryoskin instead of Contour</span><span class="chip">T-Shape 2 video</span>
+                </div>
+                <p class="bx-links-cap">Location exclusives</p>
+                <div class="bx-conds"><span>Osaki 4D Anti-Gravity Massage Chair</span><span>Sonic Pulsation Therapy</span><span>T-Shape 2</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 TREATMENTS MATRIX ========== -->
+    <section class="section" id="treatments">
+      <div class="container">
+        <p class="section-label" data-reveal><span>04</span> Treatments</p>
+        <h2 class="section-title" data-reveal>Treatments × <span class="glow">locations.</span></h2>
+        <p class="section-intro" data-reveal>Which treatment each center offers, straight from the live pages. This is why each location needed its own editable content rather than one shared list.</p>
+
+        <div class="matrix m5 glass" data-reveal role="table" aria-label="Which treatments each location offers">
+          <div class="mx-row mx-head" role="row"><span role="columnheader">Treatment</span><span role="columnheader" class="mx-b">Salt Lake City</span><span role="columnheader" class="mx-b">Fort Hood</span><span role="columnheader" class="mx-b">Roseville</span><span role="columnheader" class="mx-b">Davis</span><span role="columnheader" class="mx-b">Danville</span><span role="columnheader" class="mx-n">Offered</span></div>
+          <div class="mx-row mx-group" role="row"><span role="rowheader">Treatment cards</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Whole Body Cryotherapy</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">5/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Localized Cryotherapy</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">5/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">NormaTec Compression</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">5/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Red Light Therapy</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">4/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Theragun Massage</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">4/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Facial Rejuvenation</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">4/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Infrared Sauna</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">3/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">PEMF Therapy</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">2/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Hydro Massage Bed</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">2/5</span></div>
+          <div class="mx-row mx-group" role="row"><span role="rowheader">Location exclusives</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Massage Therapy</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">3/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Pulse PEMF</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">2/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">LightStim</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">2/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">T-Shape 2</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">2/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Theralight Red Light Therapy</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Assisted Stretching</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">KT Taping</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Wellness Pod</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Osaki 4D Anti-Gravity Massage Chair</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Sonic Pulsation Therapy</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <div class="mx-row mx-group" role="row"><span role="rowheader">Body contouring</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Contour</span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-n">4/5</span></div>
+          <div class="mx-row" role="row"><span role="rowheader">Cryoskin</span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c"><span class="sr-only">not offered</span></span><span role="cell" class="mx-c on"><i aria-hidden="true">✓</i><span class="sr-only">offered</span></span><span role="cell" class="mx-n">1/5</span></div>
+          <p class="mx-note">From each live location page. Only three treatments are everywhere; the rest is each location's own mix, edited in its ACF fields.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 05 BOOKING & ROLES ========== -->
+    <section class="section" id="booking">
+      <div class="container">
+        <p class="section-label" data-reveal><span>05</span> Booking &amp; roles</p>
+        <h2 class="section-title" data-reveal>Each center, <span class="glow">its own systems.</span></h2>
+
+        <div class="money glass" data-reveal>
+          <div class="money-head">
+            <h3>From a location page to a booked session</h3>
+            <p>The location page decides which Mindbody studio a visitor books and buys from, and which SMS list they join.</p>
+          </div>
+          <div class="money-track" aria-label="A visitor opens a location page, books or buys through that location's Mindbody studio, and can join its Attentive SMS list">
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span><b>Find a center</b><small>Locations page</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node hub"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span><b>Location page</b><small>its price &amp; treatments</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span><b>Mindbody</b><small>that center's studio</small></div>
+            <div class="money-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="money-node"><span class="mn-icon"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg></span><b>Attentive</b><small>that center's SMS list</small></div>
+          </div>
+        </div>
+
+        <div class="api glass" data-reveal>
+          <h3>Who can edit what</h3>
+          <p class="api-sub">Roles set up with PressPermit and Advanced Access Manager, with the Two-Factor plugin on sign-in.</p>
+          <div class="api-table" role="table" aria-label="Editor roles">
+            <div role="row"><code role="cell">Administrator</code><span role="cell">the whole site: treatments, business pages, blog, settings</span></div>
+            <div role="row"><code role="cell">Location manager</code><span role="cell">only their own location page: price, treatments, exclusives and photos in its ACF fields</span></div>
+          </div>
+        </div>
+
+        <div class="gallery two" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>fort-hood · book</span></div><img src="../assets/img/projects/uscryo/uc-loc-booking.webp" alt="Mindbody booking widget on a location page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>fort-hood · reviews</span></div><img src="../assets/img/projects/uscryo/uc-loc-reviews.webp" alt="Customer reviews on a location page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 PAGES ========== -->
+    <section class="section" id="pages">
+      <div class="container">
+        <p class="section-label" data-reveal><span>06</span> Pages</p>
+        <h2 class="section-title" data-reveal>A whole <span class="glow">location page.</span></h2>
+
+        <div class="sf-grid">
+          <div class="sf-preview" data-reveal>
+            <figure class="frame scroller" id="scroller" tabindex="0" aria-label="The full Fort Hood location page, scrolls on hover">
+              <div class="frame-bar"><i></i><i></i><i></i><span>uscryotherapy.com/fort-hood</span><em class="scroll-hint">Hover to scroll</em></div>
+              <div class="scroller-view"><img src="../assets/img/projects/uscryo/uc-loc-long.webp" alt="The full Fort Hood location page from banner to footer" width="720" height="5704" loading="lazy" /></div>
+            </figure>
+          </div>
+          <div class="sf-features" data-reveal>
+            <ul class="feature-list">
+              <li><b>Treatment pages</b>: a guide, how it works, benefits, FAQs, related treatments and a "Visit today" slider of centers.</li>
+              <li><b>Locations hub</b> with every center's address, phone and a "Schedule a cryo session" button.</li>
+              <li><b>Franchise opportunities</b> with qualifications and a "Request info" call to action, plus <b>equipment sales</b> for chambers and recovery devices.</li>
+              <li><b>Press</b> with media coverage videos, <b>Why US Cryo</b>, About and a blog with 14 posts.</li>
+              <li><b>SEO</b>: Yoast titles per page and schema markup, served through Cloudflare.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>home · treatments</span></div><img src="../assets/img/projects/uscryo/uc-home-services.webp" alt="Treatments carousel on the home page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/locations</span></div><img src="../assets/img/projects/uscryo/uc-locations-cards.webp" alt="Locations hub with addresses and booking buttons" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/whole-body-cryotherapy</span></div><img src="../assets/img/projects/uscryo/uc-svc-wbc.webp" alt="Whole body cryotherapy treatment page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>treatment · FAQ</span></div><img src="../assets/img/projects/uscryo/uc-svc-faq.webp" alt="Treatment FAQ accordion" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/franchise-opportunities</span></div><img src="../assets/img/projects/uscryo/uc-franchise.webp" alt="Franchise opportunities page" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+          <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>/purchase-equipment</span></div><img src="../assets/img/projects/uscryo/uc-equipment-items.webp" alt="Equipment for sale: chambers, devices and recovery tools" width="1440" height="900" loading="lazy" class="zoomable" /></figure>
+        </div>
+
+        <div class="phones" data-reveal>
+          <figure class="phone"><img src="../assets/img/projects/uscryo/m-uc-home.webp" alt="Home page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone up"><img src="../assets/img/projects/uscryo/m-uc-loc.webp" alt="Location page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <figure class="phone"><img src="../assets/img/projects/uscryo/m-uc-svc.webp" alt="Treatment page on mobile" width="390" height="844" loading="lazy" class="zoomable" /></figure>
+          <p class="phones-cap">Responsive on every page, from location pages to treatment guides.</p>
+        </div>
+
+        <div class="hl-grid hl-pg">
+          <article class="glass hl" data-reveal><span class="hl-num">01</span><h3>Structure first</h3><p>I mapped locations, treatments and the modules each location page needs before building anything.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">02</span><h3>Template per location + ACF</h3><p>Five location templates on one module set, with every price, treatment and exclusive editable in ACF.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">03</span><h3>Real differences, shown</h3><p>Only three treatments are offered everywhere. The site shows each center's true mix instead of one generic list.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">04</span><h3>Booking per center</h3><p>Each location page books and sells through its own Mindbody studio, with its own SMS list.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">05</span><h3>Safe editing</h3><p>Location managers edit only their own page, with two-factor sign-in on the admin.</p></article>
+          <article class="glass hl" data-reveal><span class="hl-num">06</span><h3>Built to grow</h3><p>A new center is a new location page on the same blueprint, plus its Mindbody studio.</p></article>
+        </div>
+        <p class="privacy" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> All screenshots and location data are from the live public site, uscryotherapy.com. Marketing popups were hidden for the screenshots.</p>
+      </div>
+    </section>
+
+    <section class="section cs-next">
+      <div class="container cs-next-inner glass" data-reveal>
+        <div>
+          <p class="kicker">Next case study</p>
+          <h2 class="cs-next-title">Hank's Heating &amp; Cooling: <span class="glow">an HVAC lead machine.</span></h2>
+        </div>
+        <div class="cs-next-actions">
+          <a href="hanks.html" class="btn btn-primary"><span>Read it</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="../index.html#contact" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> <span>Contact me</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="../index.html" class="logo" aria-label="Back to home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo-text">Muhammad <span class="accent">Ayyan</span></span>
+      </a>
+      <p class="footer-tag">Laravel · React · Next.js · WordPress</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/muhammad-ayyan1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/n0bud-y" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Muhammad Ayyan · Karachi, Pakistan</p>
+    </div>
+  </footer>
+
+  <a href="#main" class="back-top" id="backTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lb-close icon-btn" id="lbClose" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="data:," alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+</body>
+</html>

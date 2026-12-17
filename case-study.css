@@ -570,3 +570,8 @@ svg.hub { width: 100%; height: auto; display: block; }
 #crm .money, #performance .money { margin-top: 70px; }
 #crm .gallery { margin-top: 60px; }
 @media (max-width: 860px) { #performance .perf-grid { grid-template-columns: 1fr; } }
+
+/* ---------- US Cryotherapy: 5-location treatments matrix ---------- */
+.matrix.m5 .mx-row { grid-template-columns: minmax(230px, 1.8fr) repeat(5, minmax(76px, 1fr)) 64px; min-width: 680px; }
+.matrix .mx-group > span { padding-top: 18px; font-family: var(--heading); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
+.matrix .mx-group { border-bottom: 0; }
