@@ -143,6 +143,9 @@
       mapStops.forEach((c, k) => c.classList.toggle("done", state.u >= gates[k] - 0.002));
     }
     hud && hud.classList.toggle("is-moving", p > 0.015);
+    // "Skip intro" button: shown once you start scrolling, hidden on the last chapter
+    ride.classList.toggle("is-moving", p > 0.015);
+    ride.classList.toggle("is-end", chapter >= S - 1);
     document.body.classList.toggle("past-ride", y > top + dist + window.innerHeight * 0.25);
   }
 

@@ -2,10 +2,13 @@
 // category: "webapp" | "business" | "corporate" | "ecommerce"
 // image: path to a real screenshot, e.g. "images/hanks.jpg" (leave "" to show the gradient placeholder)
 // link:  verified live URL (leave "" to hide the "Show project" button)
-// caseStudy: path to a detailed project page (adds a "Read case study" button)
+// caseStudy: path to a detailed project page (the whole card links to it)
+// featured: true → a large card (half a row) in the "All" view; keep these first
+// short: one-line description for regular cards (featured cards show the full desc)
 const projects = [
   {
     title: "AURCO Contracting",
+    featured: true,
     type: "Corporate Website & CRM",
     category: "webapp",
     stack: ["Laravel 12", "React 19", "Inertia", "GSAP", "Three.js", "EN/AR"],
@@ -17,6 +20,7 @@ const projects = [
   },
   {
     title: "AmericaPort",
+    featured: true,
     type: "Multi-Vendor Marketplace",
     category: "ecommerce",
     stack: ["Laravel", "Vue 2", "Vuetify", "Stripe", "MySQL", "Bootstrap"],
@@ -28,6 +32,7 @@ const projects = [
   },
   {
     title: "Multi-Brand CMS",
+    featured: true,
     type: "Full-Stack Web App",
     category: "webapp",
     stack: ["Laravel 12", "Inertia.js", "React", "TypeScript", "Tailwind v4", "PHP brand kit"],
@@ -39,6 +44,7 @@ const projects = [
   },
   {
     title: "Ink Pixel Studios",
+    featured: true,
     type: "Company Website",
     category: "webapp",
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Contentful"],
@@ -50,6 +56,7 @@ const projects = [
   },
   {
     title: "Hank's Heating & Cooling",
+    short: "Custom WordPress theme for an HVAC company: 19 page templates and one booking form that tracks six lead funnels in GA4.",
     type: "HVAC Business Website",
     category: "business",
     stack: ["WordPress", "Custom Theme", "ACF", "Contact Form 7", "GA4"],
@@ -61,6 +68,7 @@ const projects = [
   },
   {
     title: "A1 Window Cleaning",
+    short: "Custom WordPress theme: six services from one custom post type, per-window yearly plans, GSAP motion and local SEO.",
     type: "Service Business Website",
     category: "business",
     stack: ["WordPress", "Custom Theme", "Custom Post Type", "GSAP", "Schema.org"],
@@ -72,6 +80,7 @@ const projects = [
   },
   {
     title: "Dr. Rance Harbor",
+    short: "Custom WordPress theme for a psychologist, with two long intake forms: checklists, multi-row tables and document uploads.",
     type: "Psychology Practice Website",
     category: "business",
     stack: ["WordPress", "Custom Theme", "Contact Form 7", "CF7 Repeater", "PHP"],
@@ -83,6 +92,7 @@ const projects = [
   },
   {
     title: "Polygon PT",
+    short: "8 clinic branches, 26 custom templates: every branch has its own page, modules and local SEO. Structure and UI designed by me.",
     type: "Multi-Branch Clinic Website",
     category: "business",
     stack: ["WordPress", "Custom Theme", "ACF", "PHP", "GSAP", "UI/UX Design"],
@@ -94,6 +104,7 @@ const projects = [
   },
   {
     title: "US Cryotherapy",
+    short: "Five recovery centers, one custom theme: each center has its own price, treatments and Mindbody booking.",
     type: "Multi-Location Wellness Website",
     category: "business",
     stack: ["WordPress", "Custom Theme", "ACF", "Mindbody", "User Roles"],
@@ -105,6 +116,7 @@ const projects = [
   },
   {
     title: "Purple Can Apparel",
+    short: "Custom WooCommerce theme and catalog: 147 products, 2,837 variations, filters, swatches and a size guide.",
     type: "WooCommerce Store",
     category: "ecommerce",
     stack: ["WooCommerce", "WordPress", "Custom Theme", "PHP", "Catalog Setup"],
@@ -146,23 +158,26 @@ grid.innerHTML = projects
           </div>
         </div>`;
     const study = safeLocal(p.caseStudy);
-    const overlay = study
-      ? `<div class="overlay"><a href="${esc(study)}" class="btn btn-primary btn-sm">Read case study<span class="sr-only">: ${esc(p.title)}</span></a></div>`
+    // One link per card (the title); CSS stretches it over the whole card
+    const title = study
+      ? `<a href="${esc(study)}" class="project-link">${esc(p.title)}</a>`
       : link
-      ? `<div class="overlay"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View live site<span class="sr-only"> ${esc(p.title)} (opens in a new tab)</span></a></div>`
-      : "";
+      ? `<a href="${esc(link)}" class="project-link" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span class="sr-only"> (opens in a new tab)</span></a>`
+      : esc(p.title);
+    const cta = study ? "Read case study" : link ? "View live site" : "";
+    const tags = p.featured ? p.stack : p.stack.slice(0, 3);
+    const more = p.stack.length - tags.length;
     return `
-    <article class="project glass" data-category="${esc(p.category)}" data-reveal>
+    <article class="project glass${p.featured ? " is-featured" : ""}" data-category="${esc(p.category)}" data-reveal>
       <div class="project-image">
         ${visual}
-        ${overlay}
       </div>
       <div class="project-details">
         <div class="project-top"><span class="project-category">${esc(p.type)}</span><span class="num" aria-hidden="true">${num}</span></div>
-        <h3 class="project-title">${esc(p.title)}</h3>
-        <p class="project-desc">${esc(p.desc)}</p>
-        <ul class="tags">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-        ${study ? `<a href="${esc(study)}" class="text-link card-link">Read case study <span aria-hidden="true">→</span></a>` : ""}
+        <h3 class="project-title">${title}</h3>
+        <p class="project-desc">${esc(p.featured ? p.desc : p.short || p.desc)}</p>
+        <ul class="tags">${tags.map((s) => `<li>${esc(s)}</li>`).join("")}${more ? `<li class="more">+${more}<span class="sr-only"> more</span></li>` : ""}</ul>
+        ${cta ? `<span class="text-link card-link" aria-hidden="true">${cta} <span>→</span></span>` : ""}
       </div>
     </article>`;
   })
@@ -185,6 +200,7 @@ filters.forEach((btn) => {
     });
     btn.classList.add("active");
     btn.setAttribute("aria-pressed", "true");
+    grid.classList.toggle("is-filtered", f !== "all"); // featured cards are only large in "All"
 
     const shown = [];
     document.querySelectorAll(".project").forEach((card) => {
@@ -337,6 +353,59 @@ function type() {
   }
 }
 setTimeout(type, 2600);
+
+// ================= COPY EMAIL =================
+const copyBtn = document.getElementById("copyEmail");
+if (copyBtn) {
+  const label = copyBtn.querySelector(".copy-label");
+  const icon = copyBtn.querySelector("use");
+  const status = document.getElementById("copyStatus");
+  let resetTimer;
+  const fallbackCopy = (text) => {
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (!ok) throw new Error("copy failed");
+  };
+  const copyText = async (text) => {
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error("no clipboard API");
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      fallbackCopy(text); // older browsers, or the API was refused
+    }
+  };
+  copyBtn.addEventListener("click", async () => {
+    const text = copyBtn.dataset.copy;
+    try {
+      await copyText(text);
+      copyBtn.classList.add("copied");
+      label.textContent = "Copied";
+      icon.setAttribute("href", "#i-check");
+      status.textContent = "Email address copied to clipboard";
+    } catch (e) {
+      // last resort: select the address so the visitor can copy it by hand
+      label.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "Press ⌘C" : "Press Ctrl+C";
+      status.textContent = "Could not copy automatically";
+      const sel = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".mail-addr"));
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      copyBtn.classList.remove("copied");
+      label.textContent = "Copy";
+      icon.setAttribute("href", "#i-copy");
+      status.textContent = "";
+    }, 2200);
+  });
+}
 
 // ================= MISC =================
 document.getElementById("year").textContent = new Date().getFullYear();
